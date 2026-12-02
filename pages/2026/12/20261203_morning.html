@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月03日 朝刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月03日 朝刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月03日 06:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261203_morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA advises immediate transition to post-quantum cryptography</a></h3>
+    <p class="meta">Hacker News | 12/03 00:52</p>
+    <p class="summary">NSAがポスト量子暗号への即時移行を勧告している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://words.filippo.io/nsa-advisory/" target="_blank" rel="noopener noreferrer">What to Make of the NSA Advisory</a></h3>
+    <p class="meta">Hacker News | 12/03 04:24</p>
+    <p class="summary">NSAによる勧告の行間を読むと、256ビット楕円曲線暗号はすでに破られているか、これまで考えられていたよりも大幅に脆弱である可能性が示唆されているという見解を述べている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.apple.com" target="_blank" rel="noopener noreferrer">Apple honors Warren Buffett on their homepage</a></h3>
+    <p class="meta">Hacker News | 12/03 02:21</p>
+    <p class="summary">Appleが自社ホームページでウォーレン・バフェット氏に敬意を表している。なお、概要欄にはiPhone、iPad、Apple Watch、Mac、Apple TVなどの製品やサポートを提供する公式サイトの案内が記載されている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://8e9f.github.io/amber_eye/" target="_blank" rel="noopener noreferrer">Amber Eye: a Slay the Spire engine approaching top-level play</a></h3>
+    <p class="meta">Hacker News | 12/03 03:38</p>
+    <p class="summary">トップレベルのプレイに近づいている『Slay the Spire』のエンジン「Amber Eye」についての記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://codeberg.org/ziglang/zig/pulls/37793" target="_blank" rel="noopener noreferrer">Zig gets improved float parser/formatter</a></h3>
+    <p class="meta">Hacker News | 12/03 03:42</p>
+    <p class="summary">Zigに改良された浮動小数点数のパーサー／フォーマッターが導入された。research.swtch.com/fpで解説されている浮動小数点アルゴリズムを実装したもので、実装の履歴やより詳細な計測結果はzig-fpで確認できる。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/bitkey_dev/articles/14e14a3f223874" target="_blank" rel="noopener noreferrer">2000件のリグレッションテストを捨てて、パターン網羅型からユーザーストーリーベースへ</a></h3>
+    <p class="meta">Zenn トレンド | 12/02 01:00</p>
+    <p class="summary">ビットキーで「workhub」の開発プロセス改善としてE2Eテストなどを担当し、QAからSETへ転身した筆者による記事。「自分たちで安全に早くリリースできる状態」を目標に、2000件のリグレッションテストを捨ててパターン網羅型からユーザーストーリーベースへ移行した取り組みを扱っている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/dinii/articles/890aaffdf0dfeb" target="_blank" rel="noopener noreferrer">マネジメントされる側の仕事は「文句」を言うこと</a></h3>
+    <p class="meta">Zenn トレンド | 12/02 01:00</p>
+    <p class="summary">ダイニーで最年少エンジニアを務める筆者が、同名LTをもとに執筆した記事。1on1におけるマネジメントされる側（部下）の仕事は、単なる進捗報告やタスク説明で時間を埋めることではなく、上司に文句や違和感、本音を伝えることだと述べている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/hacobell_dev/articles/crud-vs-event-based-modeling" target="_blank" rel="noopener noreferrer">状態を上書きするか、操作を記録するかで変わるデータモデリング</a></h3>
+    <p class="meta">Zenn トレンド | 12/02 00:30</p>
+    <p class="summary">業務システムで見積もり金額を算出する機能を題材に、データを1行で持ちUPDATEで書き換えるCRUDベースのモデリングと、状態を上書きせず操作を1件ずつ記録するモデリングの2つを比較し、それぞれのメリット・デメリットや選択基準を紹介している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/kikuziro/items/580da6efb303b01d9ec0?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">「RAGは死んだ」←むしろ増えてね？ 2026年RAG大全</a></h3>
+    <p class="meta">Qiita トレンド | 11/30 22:04</p>
+    <p class="summary">SNSで定期的に「RAGは死んだ」と言われる一方、実際には新しいRAGが次々と増えている現状をまとめた2026年のRAGに関する記事。「RAGは死んだ」という言葉は、新しいRAGが登場する際のお決まりの謳い文句であるとしている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/kusa_wall/items/10fb9a2b0a10fe2fa16e?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">Muse飲みやってみた【人間主権喪失】</a></h3>
+    <p class="meta">Qiita トレンド | 12/01 22:06</p>
+    <p class="summary">Sapeetのコミュニケーションデザイナーである筆者が、10月末にローンチされたAIエージェント「Muse」を使い、すべてをMuseにおまかせする形で「Muse飲み」を実施してみた体験記。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/WdknWdkn/items/abe1552f4b936299a1e8?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">AI使いすぎてアホになってないか心配だった私の振り返り</a></h3>
+    <p class="meta">Qiita トレンド | 12/01 13:08</p>
+    <p class="summary">いえらぶGROUPの開発部執行役員である筆者が、前年に新人のAI利用を一時禁止して反響を呼んでから1年を経て、AIを使いすぎて思考力が低下していないか心配していた自身の経験などを振り返る記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/02/someone-made-a-website-to-help-you-find-your-spotify-wrapped-audio-twin/" target="_blank" rel="noopener noreferrer">Someone made a website to help you find your Spotify Wrapped Audio Twin</a></h3>
+    <p class="meta">TechCrunch | 12/02 20:53</p>
+    <p class="summary">「Spotify Wrapped」で音楽の好みが一致する相手（Audio Twin）を見つけられる非公式のマッチングウェブサイトが作られ、すでに数千人のSpotifyリスナーが音楽のソウルメイトを探すために利用している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/" target="_blank" rel="noopener noreferrer">Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’</a></h3>
+    <p class="meta">TechCrunch | 12/02 20:46</p>
+    <p class="summary">バーニー・サンダース上院議員がAIを「国家非常事態」と宣言し、「人類への大惨事を防ぐ」よう議会に求めた。この警告は、Nvidiaのジェンスン・フアンCEOが議員らに証言するなど、議会でAIへの関心が高まる中で発せられた。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/02/flock-to-lay-off-28-percent-of-its-staff/" target="_blank" rel="noopener noreferrer">Flock to lay off 28% of its staff</a></h3>
+    <p class="meta">TechCrunch | 12/02 19:39</p>
+    <p class="summary">公共安全関連企業のFlockが全従業員の28%を解雇（レイオフ）する予定である。同社はすでに10月にも人員削減を行っており、さらに大規模な人員整理を実施する。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+<section class="tier-4">
+  <h2>⚛️ 量子コンピュータ</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/quantinuum-demonstrates-real-time-gpu-decoded-universal-fault-tolerant-computation-on-98-qubit-helios-processor/" target="_blank" rel="noopener noreferrer">Quantinuum Demonstrates Real-Time GPU-Decoded Universal Fault-Tolerant Computation on 98-Qubit Helios Processor</a></h3>
+    <p class="meta">Quantum Computing Report | 12/02 17:27</p>
+    <p class="summary">Quantinuumが98量子ビットの「Helios」プロセッサ上で汎用的なフォールトトレラント論理量子計算を実証した。NVIDIAの技術を用いたリアルタイムGPUデコーディングにより、qLDPC符号内に8つの論理量子ビットをエンコードすることに成功している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/haiqu-launches-orqid-toolkit-and-open-qecx-exchange-standard-for-early-fault-tolerant-quantum-applications-research/" target="_blank" rel="noopener noreferrer">Haiqu Launches Orqid Toolkit and Open QECX Exchange Standard for Early Fault-Tolerant Quantum Applications Research</a></h3>
+    <p class="meta">Quantum Computing Report | 12/02 16:42</p>
+    <p class="summary">Haiquが、初期フォールトトレラント量子計算（EFTQC）研究向けに量子誤り訂正（QEC）のワークフローを効率化するモジュラー型ソフトウェアツールキット「Orqid」とオープンソースの交換標準「QECX」を発表した。OrqidはQEC符号設計、コンパイル、ノイズモデリング、デコーディングを統合する。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/allianz-cxtt-multiverse-computing-and-iqm-benchmark-unsupervised-quantum-kernels-on-real-malware-traffic/" target="_blank" rel="noopener noreferrer">Allianz CXTT, Multiverse Computing, and IQM Benchmark Unsupervised Quantum Kernels on Real Malware Traffic</a></h3>
+    <p class="meta">Quantum Computing Report | 12/02 06:50</p>
+    <p class="summary">Allianz CXTT、Multiverse Computing、IQM Quantum Computersの共同研究が、実際のマルウェアトラフィックを用いた教師なし量子機械学習によるマルウェア検知のベンチマークを確立した。ラベル不要のパレート最適化フレームワークを導入し、量子カーネルの評価を行っている。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Rubio warns Ukraine war risks spreading into other countries</a></h3>
+    <p class="meta">BBC World News | 12/02 17:43</p>
+    <p class="summary">ルビオ米国務長官がブリュッセルでのNATO首脳会議で演説し、ウクライナ戦争が他国へ拡大するリスクがあると警告した。同盟国の間では、敵対的行為がNATO領域内へ広がりかねないとの懸念が高まっている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">German embassy in Kyiv damaged as eight killed in Russian drone attacks, Ukraine says</a></h3>
+    <p class="meta">BBC World News | 12/02 19:01</p>
+    <p class="summary">ウクライナ側によると、ロシアのドローン攻撃により8人が死亡し、キーウのドイツ大使館が損傷を受けた。また、地元当局はウクライナ第2の都市ハルキウの主要バスターミナルに対するロシアの空爆でも別に6人が死亡したと伝えている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/ck7v2mqd93mgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">South Africa police investigate funeral parlour fraud after 122 bodies found in Cape Town</a></h3>
+    <p class="meta">BBC World News | 12/02 14:53</p>
+    <p class="summary">南アフリカの警察が、ケープタウンの葬儀場から122体の遺体が発見されたことを受け、詐欺の疑いで捜査している。捜査当局は、見つかった遺体の一部について、2年前に火葬されたとされていたものが施設内に残されていたとみている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015200331000.html" target="_blank" rel="noopener noreferrer">イチローさん マリナーズOBのホームラン競争でファンわかせる</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 11:55</p>
+    <p class="summary">大リーグのマリナーズなどで活躍し、昨年アメリカで野球殿堂入りしたイチローさんが、マリナーズ創設50周年を記念したOBによるホームラン競争に参加し、フェンスを越える当たりを連発して多くのファンを沸かせた。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015199681000.html" target="_blank" rel="noopener noreferrer">【動画】中国 北京で人気のレトロ写真館</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 11:25</p>
+    <p class="summary">中国の若者の間で密かに広がるレトロブームを受け、1980年代や90年代の生活を体験しながら写真撮影ができる北京の一風変わった写真館を取材した動画ニュース。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015200271000.html" target="_blank" rel="noopener noreferrer">「韓国サッカー協会が外国人審判員に性的接待」韓国メディア</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 09:38</p>
+    <p class="summary">韓国サッカー協会が代表チームの国際試合を担当した日本を含む外国人審判員などに「性的接待を行っていた」と複数の韓国メディアが報じ、協会は8日、組織運営への批判の高まりなどを含め一連の騒動を謝罪した。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
