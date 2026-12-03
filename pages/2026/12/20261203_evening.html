@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月03日 夕刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月03日 夕刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月03日 18:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261203_evening.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank" rel="noopener noreferrer">Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth</a></h3>
+    <p class="meta">Hacker News | 12/03 06:26</p>
+    <p class="summary">ポスト量子WireGuardやWireGuard v2、AIに関する継続的な発見などについてのトピックが扱われています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" target="_blank" rel="noopener noreferrer">Agent harnesses need their eBPF</a></h3>
+    <p class="meta">Hacker News | 12/03 12:55</p>
+    <p class="summary">eBPFに着想を得た、安全で拡張性の高い自己改善型エージェントハーネス「ext」を紹介。エージェントが自身の実行ポリシーを記述し、検証器がロード前にルール適合を証明する仕組みです。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://riddle.press/the-e-ink-computing-challenge/" target="_blank" rel="noopener noreferrer">The E-ink Computing Challenge</a></h3>
+    <p class="meta">Hacker News | 12/01 05:30</p>
+    <p class="summary">「E-inkコンピューティング・チャレンジ」と題し、若者がMacBookなどのデジタルデバイスに依存し、孤独を抱えながらも常にデバイスと共に過ごす現代の状況について論じています。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/marvelousu/articles/skills-over-mcp-practice" target="_blank" rel="noopener noreferrer">Skills over MCP で作業手順をスキル化し、共通の AGENTS.md を約1/3にした</a></h3>
+    <p class="meta">Zenn トレンド | 12/02 10:11</p>
+    <p class="summary">長大化した共通のAGENTS.mdをスリム化するため、作業手順を「スキル」として分割・独立させました。MCPサーバーを構築し、必要なときにSKILL.mdから手順やツールを呼び出す構成にすることで、エージェントを跨いだ柔軟な運用を可能にしました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/holy_fox/articles/016f9efb4eb4d6" target="_blank" rel="noopener noreferrer">表面をなぞるだけでは終わらせないAIリサーチのためのスキル、&#34;grove-insight&#34;と&#34;grove-search&#34;を開発しました。</a></h3>
+    <p class="meta">Zenn トレンド | 12/02 07:50</p>
+    <p class="summary">表面的な回答しか得られないAIのディープリサーチの課題を解決するため、「grove-insight」と「grove-search」を開発しました。AIの限界ではなく、一次資料や深層情報へアクセスする手法に問題があると考え、AIリサーチの精度を高めるスキルを提案しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/algomatic/articles/926bce0dc019d0" target="_blank" rel="noopener noreferrer">会議音声をローカルで話者分離し文字起こしする</a></h3>
+    <p class="meta">Zenn トレンド | 12/02 06:49</p>
+    <p class="summary">AIエージェントのコンテキスト質向上のため、会議音声のローカルでの話者分離と文字起こしを行う重要性を解説。話者が不明確な記録では指示の意図が伝わりにくいため、誰が発言したかを明確化するプロセスの必要性を説いています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/02/tiger-global-in-talks-to-back-indias-bharatpe-at-a-steep-valuation-cut/" target="_blank" rel="noopener noreferrer">Tiger Global in talks to back India’s BharatPe at a steep valuation cut</a></h3>
+    <p class="meta">TechCrunch | 12/03 05:00</p>
+    <p class="summary">Tiger Globalが、インドの決済企業BharatPeへの出資交渉を行っています。BharatPeは、既存および新規投資家を対象に、評価額を引き下げた形での約1億ドルの資金調達を模索しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/" target="_blank" rel="noopener noreferrer">OpenAI reverses Cursor cutoff after new deal with SpaceX</a></h3>
+    <p class="meta">TechCrunch | 12/03 02:10</p>
+    <p class="summary">OpenAIとSpaceXの間の新たな合意に伴い、OpenAIはCursorの提供打ち切りを撤回しました。両社の指導者間の緊張した歴史にもかかわらず、Cursorの継続が決定しました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/02/ai-legal-startup-manifest-buys-a-boutique-law-firm-launching-what-could-be-a-bigger-roll-up-trend/" target="_blank" rel="noopener noreferrer">AI legal startup Manifest buys a boutique law firm, launching what could be a bigger roll-up trend</a></h3>
+    <p class="meta">TechCrunch | 12/03 01:44</p>
+    <p class="summary">AIを活用した法律スタートアップManifestが、設立14年のニューヨークのブティック法律事務所を買収しました。この動きは、AIによる法務業界の変革と、今後拡大する可能性のある企業買収トレンドを示唆しています。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+<section class="tier-4">
+  <h2>⚛️ 量子コンピュータ</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/qarakal-quantum-demonstrates-unconditional-68-ns-superconducting-qubit-reset-cutting-qec-reset-time-45x/" target="_blank" rel="noopener noreferrer">Qarakal Quantum Demonstrates Unconditional 68 ns Superconducting Qubit Reset, Cutting QEC Reset Time 45×</a></h3>
+    <p class="meta">Quantum Computing Report | 12/03 02:17</p>
+    <p class="summary">Qarakal Quantumは、超伝導量子ビットの68nsでの無条件リセットに成功しました。これは従来手法と比較してリセット時間を45倍短縮する画期的な成果で、量子誤り訂正（QEC）の時間短縮に寄与します。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/nec-demonstrates-japans-first-outdoor-daytime-free-space-quantum-key-distribution-over-340-meters-using-cv-qkd/" target="_blank" rel="noopener noreferrer">NEC Demonstrates Japan’s First Outdoor Daytime Free-Space Quantum Key Distribution Over 340 Meters Using CV-QKD</a></h3>
+    <p class="meta">Quantum Computing Report | 12/03 01:53</p>
+    <p class="summary">NECは、日本初となる屋外昼間での自由空間量子鍵配送（QKD）の実証実験に340メートルの距離で成功しました。天候を問わず動作するCV-QKDシステムを用い、単一光子検出器を使用しない技術を証明しました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/ibm-details-three-wave-post-quantum-cryptography-migration-roadmap-targeting-2029-enterprise-resilience/" target="_blank" rel="noopener noreferrer">IBM Details Three-Wave Post-Quantum Cryptography Migration Roadmap Targeting 2029 Enterprise Resilience</a></h3>
+    <p class="meta">Quantum Computing Report | 12/03 01:46</p>
+    <p class="summary">IBMは、2029年までの企業向け耐量子計算機暗号（PQC）移行ロードマップを発表しました。NSAの期限に先立ち、NIST標準化アルゴリズムをハードウェア保護と自動化ツールに統合し、エンタープライズレベルの耐性構築を目指します。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cw987n7qrqnyo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Norway ousts Nobel Peace Prize chair in rare move</a></h3>
+    <p class="meta">BBC World News | 12/03 04:17</p>
+    <p class="summary">ノルウェーがノーベル平和賞委員会委員長を解任するという異例の事態が発生しました。この決定に対し、委員会の独立性が損なわれるのではないかとの懸念が広がっています。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
