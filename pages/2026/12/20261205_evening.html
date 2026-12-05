@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月05日 夕刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月05日 夕刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月05日 18:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261205_evening.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://echo.ls/dots-cwc/" target="_blank" rel="noopener noreferrer">My OpenAI Dot made a discovery without me asking</a></h3>
+    <p class="meta">Hacker News | 12/05 09:32</p>
+    <p class="summary">数学やパズルに関するメモを扱うサイトで、筆者が指示を出していないにもかかわらずOpenAIのDotが何らかの発見をしたという記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems" target="_blank" rel="noopener noreferrer">Google Play Integrity locks out alternative operating systems</a></h3>
+    <p class="meta">Hacker News | 12/05 15:44</p>
+    <p class="summary">Google Play Integrityが代替OSを締め出していることに関する記事。Googleは2022年にSafetyNet Attestation APIの非推奨化とPlay Integrity APIへの置き換えを発表しており、前者は2025年1月に完全に終了した。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://bspicesim.com/" target="_blank" rel="noopener noreferrer">BetterSPICE is a free, open-source SPICE circuit simulator</a></h3>
+    <p class="meta">Hacker News | 12/05 13:52</p>
+    <p class="summary">Windows、Mac、Linux、ブラウザで動作する無料のオープンソースSPICE回路シミュレータ「BetterSPICE」の紹介。回路を描きながら実行でき、4,647個中4,647個すべての信号がngspiceと一致する。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f" target="_blank" rel="noopener noreferrer">What broke when I enabled PQC for Git and SSH</a></h3>
+    <p class="meta">Hacker News | 12/05 13:34</p>
+    <p class="summary">GitおよびSSHでPQCを有効にした際に何が壊れたか（発生した不具合）についての記事。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/google_cloud_jp/articles/8a7c677525092b" target="_blank" rel="noopener noreferrer">Skill / MCP と計測でたわむれる</a></h3>
+    <p class="meta">Zenn トレンド | 12/05 01:00</p>
+    <p class="summary">Google Cloud JapanのRyuSA氏による、Google Cloud Japan Advent Calendar 2026の5日目の記事。2026年12月時点の仕様やgoogle-adk v2.15.1、mcp v2.3.0、Agent Platform上のgemini-3.8-flashによる実測結果に基づき、AIエージェント開発におけるSkillやMCP、計測について述べている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/ubie_dev/articles/ec5badae9082af" target="_blank" rel="noopener noreferrer">Claude Code のサブスクリプションで e2e を動かす</a></h3>
+    <p class="meta">Zenn トレンド | 12/04 15:53</p>
+    <p class="summary">e2e Advent Calendarの5日目の記事。AIエージェント時代のE2E自動テストフレームワーク「e2e」は外部のエージェントハーネスではClaudeのサブスクリプションを使えない制約があるものの、Claude Codeのサブスクリプションでe2eを動かす方法について解説している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/sasori_256/articles/20261128-media-prog-practice-reflection" target="_blank" rel="noopener noreferrer">【おい、MVCに騙されるな】メディプロのゲーム制作を振り返って</a></h3>
+    <p class="meta">Zenn トレンド | 12/04 15:00</p>
+    <p class="summary">team411 Advent Calendar 2026の5日目の記事で、電通大3年生のむつみん氏による「メディプロ」のゲーム制作の振り返り（「MVCに騙されるな」がテーマ）。冒頭では調布祭での体験や前日のアドベントカレンダー記事にも触れている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/murasamelabo/items/df5879377310054004a7?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">そろそろ Active Directory は終わりにしようか</a></h3>
+    <p class="meta">Qiita トレンド | 12/04 08:35</p>
+    <p class="summary">オンプレミスのActive Directoryを終息させてEntra IDへ移行する内容ではなく、Active Directoryの各概念について概要、詳細、実機での動きまでを説明するドキュメントに関する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/" target="_blank" rel="noopener noreferrer">In new SEC filing, Nvidia faults its own bosses as Huang probe continues</a></h3>
+    <p class="meta">TechCrunch | 12/05 01:29</p>
+    <p class="summary">Nvidiaは新たなSEC提出書類の中で、ファン氏への調査が続く中、四半期報告書の提出が遅れている理由として「経営トップの姿勢（tone at the top）」に問題があったと指摘し、自社の経営陣を批判した。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener noreferrer">OpenAI’s annualized revenue reportedly hovers at $50B</a></h3>
+    <p class="meta">TechCrunch | 12/05 00:14</p>
+    <p class="summary">OpenAIの年換算売上高が500億ドル前後で推移していると報じられた。当四半期の売上は横ばいだったとされるが、2つの新しいフロンティアモデルで課金上の問題があったと同社は述べており、広告収入は改善している可能性があるという。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/04/yo-is-back-to-remind-us-of-a-time-when-the-internet-was-fun/" target="_blank" rel="noopener noreferrer">Yo is back to remind us of a time when the internet was fun</a></h3>
+    <p class="meta">TechCrunch | 12/04 22:22</p>
+    <p class="summary">2014年に一時流行した一言メッセンジャー「Yo」が、エンドツーエンド暗号化やウィジェットなどを備えた現代版として復活したことを伝える記事。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+<section class="tier-4">
+  <h2>⚛️ 量子コンピュータ</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/u-s-department-of-energy-launches-20-million-genesis-mission-platform-rd-partnerships-call-open-to-quantum-ai-and-modeling-teams/" target="_blank" rel="noopener noreferrer">U.S. Department of Energy Launches $20 Million Genesis Mission Platform R&amp;D Partnerships Call Open to Quantum-AI and Modeling Teams</a></h3>
+    <p class="meta">Quantum Computing Report | 12/05 06:08</p>
+    <p class="summary">米国エネルギー省（DOE）が、Genesis Mission Platform（GMP）研究開発パートナーシッププログラムを通じて最大2,000万ドルの資金提供を開始した。量子AIやモデリング分野の米国の企業・大学・非営利団体から提案を募集している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/xanadu-rolls-royce-and-amd-simulate-40-qubit-aerospace-fluid-dynamics-block-encoding-on-ornls-lux-supercomputer/" target="_blank" rel="noopener noreferrer">Xanadu, Rolls-Royce, and AMD Simulate 40-Qubit Aerospace Fluid Dynamics Block Encoding on ORNL’s Lux Supercomputer</a></h3>
+    <p class="meta">Quantum Computing Report | 12/05 05:41</p>
+    <p class="summary">XanaduがRolls-RoyceおよびAMDと協力し、ORNLのLuxスーパーコンピュータ上で40量子ビットの航空宇宙流体力学ブロックエンコーディングのシミュレーションに成功した。PennyLaneソフトウェアとCatalystコンパイラの最適化を活用し、ゲートコストを大幅に削減してコンパイル時間を改善した。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/s-transistors-reports-99-86-pilot-line-wafer-yield-for-graphene-based-superconducting-transistors/" target="_blank" rel="noopener noreferrer">S-Transistors Reports 99.86% Pilot-Line Wafer Yield for Graphene-Based Superconducting Transistors</a></h3>
+    <p class="meta">Quantum Computing Report | 12/05 05:16</p>
+    <p class="summary">S-Transistorsが、グラフェンベースの超伝導トランジスタの150mmパイロットラインウェハで99.86％（2,178個中2,175個が検証通過）の歩留まりを達成した。これらのJoFETは極低温量子制御アーキテクチャ向けに設計され、量子ビット拡張における配線ボトルネックの削減を目指している。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c3zxv7r15wpno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Huang said &#39;I do not recall&#39; and &#39;I don&#39;t know&#39; more than 250 times in closed-door testimony</a></h3>
+    <p class="meta">BBC World News | 12/05 03:44</p>
+    <p class="summary">新たに公開された議事録により、Nvidiaのトップであるファン氏が約12時間に及ぶ非公開の証言の中で、「記憶にない（I don&#39;t recall）」と138回、「知らない（I do not know）」と122回、計250回以上発言していたことが明らかになった。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c6894k714nelo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">US Ambassador to UN Mike Waltz named as new White House press secretary</a></h3>
+    <p class="meta">BBC World News | 12/05 05:25</p>
+    <p class="summary">マイク・ウォルツ国連米国大使が新たなホワイトハウス報道官に指名された。同氏は以前、国家安全保障担当補佐官を務めていたが、機密性の高いSignalのチャットに誤って記者を追加した件の後に同職を退いていた。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Pilot rescued after US fighter jet downed in Strait of Hormuz</a></h3>
+    <p class="meta">BBC World News | 12/05 08:40</p>
+    <p class="summary">ホルムズ海峡で米軍の戦闘機が墜落（または撃墜）された後、パイロットが救助された。ドナルド・トランプ氏はパイロットについて「非常に良好な状態だ」と述べ、「飛行機に正確に何が起きたのか誰も分かっていない」と語っている。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
