@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月06日 夕刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月06日 夕刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月06日 18:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261206_evening.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94" target="_blank" rel="noopener noreferrer">OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</a></h3>
+    <p class="meta">Hacker News | 12/06 14:37</p>
+    <p class="summary">OpenSSHが「draft-ietf-sshm-composite-sigs-01」に基づく複合署名（ML-DSA 87 / ECDSA p384）のサポートを追加しました。「ssh-mldsa87-p384」および対応する証明書タイプ「ssh-mldsa87-p384-cert」が対象で、まだ有効化はされていない状態です。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" rel="noopener noreferrer">MAI Transcribe 2.5: The new frontier of speech recognition</a></h3>
+    <p class="meta">Hacker News | 12/06 13:03</p>
+    <p class="summary">音声認識の新たなフロンティアとされる「MAI Transcribe 2.5」に関する記事です。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://00f.net/2026/12/04/minisign2/" target="_blank" rel="noopener noreferrer">Minisign 2 Is Here</a></h3>
+    <p class="meta">Hacker News | 12/06 15:49</p>
+    <p class="summary">「Minisign 2」のリリースを伝える記事です。Minisignの最初のバージョンは、約12年前の2015年に公開されました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond" target="_blank" rel="noopener noreferrer">Gaia unveils two-billion-star map of our galaxy and beyond</a></h3>
+    <p class="meta">Hacker News | 12/06 11:14</p>
+    <p class="summary">ESAの天の川観測機「Gaia」が、銀河系とその先にある20億個の星の地図を公開しました。11年間のミッションで収集された観測データの半分にあたり、数千個の新たな太陽系外惑星候補や、これまでに発見された中で最多の「休眠状態」のブラックホールなどが明らかになっています。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/azookey/articles/1f566c7167b6e4" target="_blank" rel="noopener noreferrer">履歴学習を実現するニューラルかな漢字変換モデル「nagamochi-v1」</a></h3>
+    <p class="meta">Zenn トレンド | 12/06 02:01</p>
+    <p class="summary">macOS向け「azooKey」に搭載された「ニューラルかな漢字変換システム Zenzai」において、従来の「zenz」シリーズとは異なるアーキテクチャを持つモデル「nagamochi-v1」を構築した記事です。履歴学習を大きく改善しており、これまで難しかった背景や仕組みを紹介しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/shahin0809/items/2719c0039c4e947cf05d?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">エージェントの返答を「見て分かる」形で受け取る：VS Code の /html-preview と /vscode-ui、画面添付と Mark Up を整理した</a></h3>
+    <p class="meta">Qiita トレンド | 12/05 12:25</p>
+    <p class="summary">VS Codeにおいてエージェントの返答を視覚的に分かりやすく受け取るための「/html-preview」や「/vscode-ui」、画面添付、Mark Upを整理した記事です。VS Code × GitHub Copilot × GitHub関連のAdvent Calendar 2026の5日目として公開されています。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+<section class="tier-4">
+  <h2>⚛️ 量子コンピュータ</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/creotech-quantum-signs-pln-11-million-2-67-million-usd-contract-with-polish-agency-for-enterprise-development-for-hybrid-qkd-pqc-system/" target="_blank" rel="noopener noreferrer">Creotech Quantum Signs PLN 11 Million ($2.67 Million USD) Contract with Polish Agency for Enterprise Development for Hybrid QKD-PQC System</a></h3>
+    <p class="meta">Quantum Computing Report | 12/06 04:51</p>
+    <p class="summary">Creotech Quantumがポーランド企業開発庁と、ハイブリッド型の量子鍵配送（QKD）および耐量子計算機暗号（PQC）システムを開発する1,100万PLN（267万米ドル）の契約を締結しました。24か月間のプロジェクトで、安全な通信システムの構築を目指します。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/uk-government-awards-over-140-million-181-8-million-usd-across-11-quantum-computing-firms-under-proqure-phase-1/" target="_blank" rel="noopener noreferrer">UK Government Awards Over £140 Million ($181.8 Million USD) Across 11 Quantum Computing Firms Under ProQure Phase 1</a></h3>
+    <p class="meta">Quantum Computing Report | 12/06 04:13</p>
+    <p class="summary">イギリス政府が「ProQure」プログラムのフェーズ1として、量子コンピューティング企業11社に対し1億4,000万ポンド（1億8,180万米ドル）以上を交付しました。各種量子ビットアーキテクチャにおけるプロトタイプ開発、製造規模の拡大、独立した評価を支援するものです。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/uk-government-and-10-enterprise-partners-publish-quantum-growth-alliance-statement-of-intent/" target="_blank" rel="noopener noreferrer">UK Government and 10 Enterprise Partners Publish Quantum Growth Alliance Statement of Intent</a></h3>
+    <p class="meta">Quantum Computing Report | 12/06 04:11</p>
+    <p class="summary">イギリス政府と主要企業10社が提携し、「Quantum Growth Alliance」を設立して意向表明書を公表しました。2026年6月のLondon Tech Weekで発表された取り組みで、量子コンピューティングの産業向けユースケースの定義や量子技術の需要要件の集約を目的としています。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Hamas military chief killed in overnight Gaza strike, says IDF</a></h3>
+    <p class="meta">BBC World News | 12/06 08:13</p>
+    <p class="summary">イスラエル国防軍（IDF）は、ガザ地区での夜間攻撃によりハマスの軍事部門のトップであるナフィズ・サビフ氏を殺害したと発表しました。IDFは、同氏がもたらす脅威を取り除くためだったと説明しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cqg7le3xp31eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Surfer dies in shark attack in eastern Australia</a></h3>
+    <p class="meta">BBC World News | 12/06 03:04</p>
+    <p class="summary">オーストラリア東部でサーファーがサメに襲われ死亡しました。警察によると、ニューサウスウェールズ州のハンドカーチーフ・ビーチで行われた捜索救助活動中に20代男性の遺体が発見されました。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
