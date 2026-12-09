@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月10日 朝刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月10日 朝刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月10日 06:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261210_morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://soghoian.net/blog/internet-needs-new-locks/" target="_blank" rel="noopener noreferrer">The internet needs new locks. Don&#39;t let NSA pick them</a></h3>
+    <p class="meta">Hacker News | 12/10 03:16</p>
+    <p class="summary">AIによってインターネットを保護する暗号化の欠陥が露呈しつつある中、新たな暗号技術が必要となっている。その代替手段はNSAが承認したものだけを選ぶのではなく、利用可能で最も強力かつオープンに精査された選択肢であるべきだと論じている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener noreferrer">Theta – A foundation model trained on neural network weights directly</a></h3>
+    <p class="meta">Hacker News | 12/09 23:59</p>
+    <p class="summary">Weight Space Labsによる、ニューラルネットワークの重みを直接学習した初の基盤モデル「Theta」についての記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844" target="_blank" rel="noopener noreferrer">HashiCorp has identified unauthorized access to HCP Terraform</a></h3>
+    <p class="meta">Hacker News | 12/10 02:01</p>
+    <p class="summary">HashiCorpは、HCP Terraform（旧Terraform Cloud / Terraform SaaS）環境内への不正アクセスを特定し、2026年12月7日公開、12月9日更新のセキュリティ速報（HCSEC-2026-64）として調査を進めていることを報告した。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://elm-lang.org/news/proofs-for-free" target="_blank" rel="noopener noreferrer">Proofs for Free</a></h3>
+    <p class="meta">Hacker News | 12/10 03:22</p>
+    <p class="summary">「Proofs for Free」と題された記事で、わかりやすいエラーメッセージ、優れたパフォーマンス、小さなアセット、ランタイム例外がないといった特徴を持つ言語に関連している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394" target="_blank" rel="noopener noreferrer">LibreOffice downloads and donations surge as Europe grows wary of US tech</a></h3>
+    <p class="meta">Hacker News | 12/10 04:55</p>
+    <p class="summary">欧州で米国テック企業への警戒感が高まる中、LibreOfficeのダウンロード数と寄付が急増している。脅迫や関税、気まぐれな政策がビジネスに悪影響を与えている可能性が示唆されている。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/mochilike/articles/be1e28b553c22f" target="_blank" rel="noopener noreferrer">Terraform で URL Map から外したバックエンドサービスを削除出来ない理由</a></h3>
+    <p class="meta">Zenn トレンド | 12/09 10:02</p>
+    <p class="summary">TerraformでCloud Load Balancingの不要なバックエンドサービス削除とURL Mapからの参照解除を同時にapplyした際、参照が残っているとのエラーで失敗した事例。URL Mapのcreate_before_destroy設定などにより、参照解除前に削除が試行される理由を解説する。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/luup_developers/articles/server-kuri-tsgo-20261209" target="_blank" rel="noopener noreferrer">TypeScript 7（tsgo）を約半年、実運用してみて</a></h3>
+    <p class="meta">Zenn トレンド | 12/09 08:00</p>
+    <p class="summary">Goで書き直されたTypeScript 7（tsgo）について、2月の検証開始を経て7月から約半年間、LUUPのバックエンドで実運用した記録。実際の計測結果や運用中に起きた事象についてまとめている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/progate/articles/progate-browser-os-overview" target="_blank" rel="noopener noreferrer">Progate の演習環境はブラウザーの中の自作 OS で動いている</a></h3>
+    <p class="meta">Zenn トレンド | 12/09 05:18</p>
+    <p class="summary">Progateの刷新された演習環境はブラウザー内で動作する自作OS上に構築されており、ターミナルやエディター、プレビューもそのプロセスとして動く。このOSが生まれた経緯や仕組み、OS化によるメリットを紹介し、開発中のデスクトップ画面についても触れている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/go_tatsuno/items/8afadf85770c046d4e79?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">AI時代2030、AI前提組織の新しい働き方とは</a></h3>
+    <p class="meta">Qiita トレンド | 12/08 22:11</p>
+    <p class="summary">株式会社Sapeetのアドベントカレンダー9日目の記事。メンバーによるAIを使った開発や業務改善の実践紹介を踏まえ、少し視点を引いて「AI時代2030」におけるAI前提組織の新しい働き方について論じている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/" target="_blank" rel="noopener noreferrer">Senator Hawley introduces a data center moratorium bill, the first from a Republican</a></h3>
+    <p class="meta">TechCrunch | 12/09 20:53</p>
+    <p class="summary">ホーリー上院議員が共和党として初めてデータセンター建設の一時停止（モラトリアム）法案を提出した。中間選挙で有権者のデータセンターに対する不人気さが明らかになり、共和党議員への有権者からの圧力が高まる可能性がある。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/09/you-might-be-able-to-get-an-iphone-duo-for-the-holidays-after-all/" target="_blank" rel="noopener noreferrer">You might be able to get an iPhone Duo for the holidays after all</a></h3>
+    <p class="meta">TechCrunch | 12/09 20:21</p>
+    <p class="summary">リークされたAppleの販売研修動画や独立系在庫トラッカーのデータによると、折りたたみ式iPhoneである「iPhone Duo」が入手しやすくなっており、ホリデーシーズンに購入できる可能性があるという。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/" target="_blank" rel="noopener noreferrer">AI’s Jevons paradox may be losing steam</a></h3>
+    <p class="meta">TechCrunch | 12/09 20:04</p>
+    <p class="summary">Citadel Securitiesと企業支出プラットフォームRampの新たな調査によると、AIインフラ投資ブームを正当化してきた「AIのジェボンズのパラドックス」にほころびが見え始めていることが示唆された。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+<section class="tier-4">
+  <h2>⚛️ 量子コンピュータ</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/quantinuum-outlines-bidirectional-ai-and-quantum-architecture-linking-llm-algorithm-discovery-and-genqai-circuit-synthesis/" target="_blank" rel="noopener noreferrer">Quantinuum Outlines Bidirectional AI and Quantum Architecture Linking LLM Algorithm Discovery and GenQAI Circuit Synthesis</a></h3>
+    <p class="meta">Quantum Computing Report | 12/09 20:28</p>
+    <p class="summary">Quantinuumは、古典的なマルチエージェントLLMによるアルゴリズム合成とイオントラップ量子プロセッサを統合する双方向AI・量子アーキテクチャを発表した。進化モデルとTransformerベースのGenQAIを活用し、電子構造や組合せ最適化の計算を加速させる。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/quantinuum-details-fault-tolerance-scaling-benchmarks-comparing-helios-trapped-ion-architecture-against-superconducting-and-neutral-atom-systems/" target="_blank" rel="noopener noreferrer">Quantinuum Details Fault-Tolerance Scaling Benchmarks Comparing Helios Trapped-Ion Architecture Against Superconducting and Neutral-Atom Systems</a></h3>
+    <p class="meta">Quantum Computing Report | 12/09 20:13</p>
+    <p class="summary">Quantinuumは、自社のイオントラップ量子プロセッサ「Helios」を超伝導方式や中性原子方式と比較したベンチマークを公開した。論理忠実度99.9995%、エラー抑制係数12倍という優れた数値を強調し、Google Willowの2.14倍との比較も示している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/qtensor-wins-quantinuum-2026-singapore-grand-challenge-with-1-million-amplitude-state-preparation-on-helios/" target="_blank" rel="noopener noreferrer">QTensor Wins Quantinuum 2026 Singapore Grand Challenge With 1-Million-Amplitude State Preparation on Helios</a></h3>
+    <p class="meta">Quantum Computing Report | 12/09 20:07</p>
+    <p class="summary">西オーストラリア大学とPEACCELの共同チームQTensorが、Quantinuumの2026年シンガポール・グランド・チャレンジで優勝した。GuppyでQ-MERGEプロトコルを用い、Heliosプロセッサ上で100万振幅超の近似量子状態の準備に成功した。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c54gn4yvp32jo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Israel&#39;s Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party</a></h3>
+    <p class="meta">BBC World News | 12/09 18:53</p>
+    <p class="summary">イスラエルの野党指導者アイゼンコット氏が超正統派政党との合意に達し、木曜日に予定されている信任投票に向けて連立を拡大した。ネタニヤフ首相の後任となるには単純過半数の獲得が必要となる。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c68943jnvq82o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Rubio calls Ukraine&#39;s Zelensky &#39;ungrateful&#39; for questioning Trump&#39;s support</a></h3>
+    <p class="meta">BBC World News | 12/09 19:25</p>
+    <p class="summary">ルビオ氏は、トランプ氏の支援に疑問を呈したウクライナのゼレンスキー大統領を「恩知らず」と非難した。これに先立ち、ゼレンスキー氏はインタビューで、トランプ政権はロシアとの戦争でウクライナが勝利することを望んでいないと主張していた。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015200331000.html" target="_blank" rel="noopener noreferrer">イチローさん マリナーズOBのホームラン競争でファンわかせる</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 11:55</p>
+    <p class="summary">昨年アメリカで野球殿堂入りしたイチローさんが、マリナーズ創設50周年記念のOBによるホームラン競争に参加し、フェンス越えの打球を連発して多くのファンをわかせた。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015199681000.html" target="_blank" rel="noopener noreferrer">【動画】中国 北京で人気のレトロ写真館</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 11:25</p>
+    <p class="summary">中国の若者の間でひそかに広がるレトロブームを受け、1980年代や90年代の生活を体験しながら写真撮影ができる北京のユニークな人気写真館を取材した動画ニュース。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015200271000.html" target="_blank" rel="noopener noreferrer">「韓国サッカー協会が外国人審判員に性的接待」韓国メディア</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 09:38</p>
+    <p class="summary">韓国サッカー協会が代表戦を担当した日本を含む外国人審判員らに性的接待を行っていたと複数の韓国メディアが報じた。これを受け、協会は8日、組織運営への批判の高まりも含め一連の騒動を謝罪した。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
