@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月13日 朝刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月13日 朝刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月13日 06:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261213_morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener noreferrer">The abc conjecture [pdf]</a></h3>
+    <p class="meta">Hacker News | 12/13 03:11</p>
+    <p class="summary">「ABC予想（The abc conjecture）」に関するPDFファイルと、GitHub上のopenai/mathリポジトリの開発への参加（アカウント作成による貢献）について案内しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://github.com/McFredward/TableTop-Beamer" target="_blank" rel="noopener noreferrer">TableTop-Beamer: Atmospheric projection mapping for tabletop board games</a></h3>
+    <p class="meta">Hacker News | 12/13 02:02</p>
+    <p class="summary">McFredwardによる「TableTop-Beamer」は、テーブルトップのボードゲーム向けに雰囲気を演出するプロジェクションマッピングを提供するプロジェクトです。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.openwall.com/lists/oss-security/2026/12/12/5" target="_blank" rel="noopener noreferrer">MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more</a></h3>
+    <p class="meta">Hacker News | 12/13 02:42</p>
+    <p class="summary">MediaTekのAPドライバにおける、WPA2/WPA3の認証バイパス、SAE鍵の回復、認証前DoSなどの脆弱性に関する情報です。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://dennis.text-incubation.com/" target="_blank" rel="noopener noreferrer">Is your son giving his computer an allowance?</a></h3>
+    <p class="meta">Hacker News | 12/13 05:15</p>
+    <p class="summary">子どもがコンピュータにお小遣いをあげているのかという問いかけや、誰から支払いを受けているのかを尋ねるやり取りを通じて、エージェンティック・バンキングに対する父親の懸念を取り上げています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/" target="_blank" rel="noopener noreferrer">Critical security update in Home Assistant 2026.12.2</a></h3>
+    <p class="meta">Hacker News | 12/13 02:04</p>
+    <p class="summary">orjsonライブラリの重大な脆弱性を修正するため、Home Assistant 2026.12.2へのアップデートを求める重要なセキュリティ情報です。更新手順やリモートアクセスへの影響についても解説しています。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/shahin0809/items/8a37b7d038e5a888cca7?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">Actions ログの Secret scanning が GA！マスキングとの違いと、アラートが出たときの初動</a></h3>
+    <p class="meta">Qiita トレンド | 12/12 14:28</p>
+    <p class="summary">Advent Calendar 2026の12日目の記事として、ActionsログのSecret scanningが一般提供（GA）されたことについて、マスキングとの違いやアラート発生時の初動対応をまとめています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/" target="_blank" rel="noopener noreferrer">Google may have paused its work with data labeling startup Mercor</a></h3>
+    <p class="meta">TechCrunch | 12/12 20:50</p>
+    <p class="summary">Googleがデータラベリングを手掛けるスタートアップ企業Mercorとの連携を一時停止した可能性があると報じられています。なお、この動きはMercorの中国事業をめぐる疑惑とは表向きは無関係とされています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/12/done-obsessing-over-spotify-wrapped-meet-the-copycats/" target="_blank" rel="noopener noreferrer">Done obsessing over Spotify Wrapped? Meet the copycats</a></h3>
+    <p class="meta">TechCrunch | 12/12 20:00</p>
+    <p class="summary">「Spotify Wrapped 2026」や話題のオーディオツイン機能を楽しんだ人に向けて、あわせてチェックしたい他の類似サービス（コピーキャット）を紹介しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/12/can-rivians-adventurous-spirit-survive-the-robotaxi-era/" target="_blank" rel="noopener noreferrer">Can Rivian’s adventurous spirit survive the robotaxi era?</a></h3>
+    <p class="meta">TechCrunch | 12/12 18:06</p>
+    <p class="summary">リビアンのアウトドア志向のブランドイメージは、新たな自動運転Uberである「D2」とは対極に位置すると指摘し、ロボタクシー時代にその冒険心が生き残り、どのように進化し得るかを考察しています。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Blast at Serbia explosives factory kills 11 and injures more than 1,700</a></h3>
+    <p class="meta">BBC World News | 12/12 18:15</p>
+    <p class="summary">セルビアのベオグラード近郊バリチにある爆発物工場で夜間に爆発が起き、11人が死亡、1,700人以上が負傷しました。この被害を受け、同国では3日間の国民の喪が宣言されています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">&#39;It&#39;s a catastrophe&#39;: Moment blast rips through Serbia explosives factory</a></h3>
+    <p class="meta">BBC World News | 12/12 11:33</p>
+    <p class="summary">「大惨事だ」と表現されたセルビアの爆発物工場での爆発の瞬間を報じています。地元当局によると、この爆発により複数人が死亡し、数百人が負傷しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/crjeqjz25z27o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Serbia explosion survivors describe waking to screams and blasts rocking homes</a></h3>
+    <p class="meta">BBC World News | 12/12 19:36</p>
+    <p class="summary">セルビアの爆発事故の生存者が、悲鳴や自宅を揺らす爆発音で目を覚ました当時の状況を証言しています。同国の地震調査局によると、現地では15分間に10回以上の爆発が記録されたとのことです。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
