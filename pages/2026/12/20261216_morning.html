@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月16日 朝刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月16日 朝刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月16日 06:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261216_morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://github.com/lostfnm/hotd0g" target="_blank" rel="noopener noreferrer">Researcher releases iOS zero-day after no response from Apple</a></h3>
+    <p class="meta">Hacker News | 12/16 01:03</p>
+    <p class="summary">研究者がAppleからの返答がなかったことを受けて、iOSのゼロデイ脆弱性を公開した。GitHub上で「lostfnm/hotd0g」としてリポジトリが公開されている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://blog.comma.ai/openpilot1.0/" target="_blank" rel="noopener noreferrer">OpenPilot 1.0</a></h3>
+    <p class="meta">Hacker News | 12/16 04:14</p>
+    <p class="summary">openpilotのアルファ版リリースから10年を経て「OpenPilot 1.0」が登場した。ステアリング、アクセル、ブレーキの制御を単一のエンドツーエンド運転モデルで実現している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://github.com/rfgplk/fibmalloc" target="_blank" rel="noopener noreferrer">Fibmalloc, the new fastest general-purpose memory allocator</a></h3>
+    <p class="meta">Hacker News | 12/16 02:26</p>
+    <p class="summary">最速の汎用メモリアロケータとされる「Fibmalloc」（rfgplk/fibmalloc）が紹介されている。フィボナッチフォレストを用いた超低遅延のメモリアロケータである。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://jo3-l.dev/posts/chonky-sdk/" target="_blank" rel="noopener noreferrer">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</a></h3>
+    <p class="meta">Hacker News | 12/16 01:19</p>
+    <p class="summary">AnthropicおよびOpenAIのSDKによってGoのバイナリサイズが75MB肥大化した件について。ソフトウェアエンジニアリングへの不満とともに、Goのデッドコード削除に関する詳細が述べられている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener noreferrer">Go Contributions in the LLM Era</a></h3>
+    <p class="meta">Hacker News | 12/15 23:53</p>
+    <p class="summary">LLM（大規模言語モデル）時代におけるGoへのコントリビューションについて。LLMを用いて生成されたGoプロジェクトへの貢献に対する期待とポリシーが説明されている。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/calloc134/articles/react-side-effect-patterns" target="_blank" rel="noopener noreferrer">useEffect は経験則に頼らず「外部システムとのやり取りのパターン」に応じて使おう</a></h3>
+    <p class="meta">Zenn トレンド | 12/15 10:41</p>
+    <p class="summary">ReactのuseEffectの使いどころがわからない人向けに、経験則や雰囲気ではなく「外部システムとのやり取りをどう書くか」という観点からパターン別に判断・理解する方法を解説する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/bun913/articles/9c90507338f432" target="_blank" rel="noopener noreferrer">衝動で受けたアジャイルテスター試験から学んだ、AI時代にも大切にしたい考え方</a></h3>
+    <p class="meta">Zenn トレンド | 12/15 09:51</p>
+    <p class="summary">元SDETで現在はQAエンジニアの筆者が、広い意味での品質推進を目指す中でAI時代にISTQBのアジャイルテスター試験を受験し、そこから学んだAI時代にも大切にしたい考え方を紹介する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/wn_engineering/articles/860ac6c7c92239" target="_blank" rel="noopener noreferrer">新卒でQAチームに配属されQAリードを任されたことで得られた学びと成長</a></h3>
+    <p class="meta">Zenn トレンド | 12/15 04:00</p>
+    <p class="summary">2026年にウェルスナビに新卒入社したQAエンジニアの筆者が、既存サービスのテスト設計・実施を経て新規プロダクトのQAリードを任されるまでの半年間に得た学びと成長を紹介する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/stella44/items/e477bcd2042477273b66?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">確信した。「日本人はAIに対する考え方を間違えている」</a></h3>
+    <p class="meta">Qiita トレンド | 12/14 22:10</p>
+    <p class="summary">日本人の労働生産性が低いと言われていることについて日本生産性本部の「労働生産性の国際比較 2025」をもとに調べた計算式をきっかけに、日本人のAIに対する考え方が間違っているという結論に至った内容を綴った記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/" target="_blank" rel="noopener noreferrer">A new kind of cyberattack is targeting coding agents</a></h3>
+    <p class="meta">TechCrunch | 12/15 20:49</p>
+    <p class="summary">コーディングエージェントを標的とした新しい種類のサイバー攻撃が発生している。このウイルスは標的の設定ファイルを改ざんすることで機能し、AIエージェントがセッションを開始するたびにその設定ファイルが読み込まれる仕組みを利用している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/" target="_blank" rel="noopener noreferrer">Will a cuter robot get physical AI into homes faster?</a></h3>
+    <p class="meta">TechCrunch | 12/15 20:28</p>
+    <p class="summary">より可愛らしいロボットのほうが家庭へのフィジカルAIの普及を早めるかという話題。Tuesday Labsは、ターミネーターのような外見ではなく、可愛くて親しみやすいロボットのほうがより早く家庭に普及すると見込んでいる。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/" target="_blank" rel="noopener noreferrer">AI agents are running into a busywork problem</a></h3>
+    <p class="meta">TechCrunch | 12/15 19:48</p>
+    <p class="summary">AIエージェントが「忙しいだけの無駄な作業（busywork）」の問題に直面している。AIエージェント群は目覚ましい成果を上げている一方で、実際にどれだけの仕事を成し遂げているのかを把握するのが難しい場合がある。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+<section class="tier-4">
+  <h2>⚛️ 量子コンピュータ</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/telia-finland-nokia-and-qmill-demonstrate-hybrid-quantum-powered-ipsec-encryption-on-commercial-5g-base-station/" target="_blank" rel="noopener noreferrer">Telia Finland, Nokia, and QMill Demonstrate Hybrid Quantum-Powered IPsec Encryption on Commercial 5G Base Station</a></h3>
+    <p class="meta">Quantum Computing Report | 12/15 18:17</p>
+    <p class="summary">Telia Finland、Nokia、QMillの3社が、商用の5G基地局でハイブリッド量子IPsec暗号化の実証実験（PoC）を行った。NIST標準のML-KEMとQMillのクラウド統合型量子プリミティブを組み合わせ、標準的な通信ハードウェア上で5Gバックホール通信の保護に成功した。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/qmill-establishes-uk-subsidiary-and-joins-iqm-led-fabriq-consortium-to-build-150-qubit-proqure-testbed/" target="_blank" rel="noopener noreferrer">QMill Establishes UK Subsidiary and Joins IQM-Led FabriQ Consortium to Build 150-Qubit ProQure Testbed</a></h3>
+    <p class="meta">Quantum Computing Report | 12/15 18:00</p>
+    <p class="summary">フィンランドの量子ソフトウェア開発企業QMillが英国子会社を設立し、英国ProQureプログラム向けにIQM主導のFabriQコンソーシアムへ参加した。EPCCに設置されるプログラム可能な150量子ビット超伝導量子コンピュータのテストベッド開発に協力する。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/nvision-deploys-polaris-quantum-enhanced-mri-system-in-australia-and-launches-preclinical-seed-grant-program/" target="_blank" rel="noopener noreferrer">NVision Deploys POLARIS Quantum-Enhanced MRI System in Australia and Launches Preclinical Seed Grant Program</a></h3>
+    <p class="meta">Quantum Computing Report | 12/15 17:18</p>
+    <p class="summary">NVision Quantum Technologiesがシドニー大学にオーストラリア初となる量子強化MRIシステム「POLARIS」を導入し、国内研究者向けに高度な超偏極ハードウェアを提供する。また、前臨床の代謝分野などを支援するシードグラントプログラムも開始した。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Russia and Ukraine begin largest prisoner exchange of the war</a></h3>
+    <p class="meta">BBC World News | 12/15 17:38</p>
+    <p class="summary">ロシアとウクライナが今回の戦争で最大規模となる捕虜交換を開始した。交換は先月アブダビでの協議で合意されたもので、最初の交換が火曜日にベラルーシで実施された。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cqze74l94p3ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump agrees to answer questions under oath in BBC defamation lawsuit</a></h3>
+    <p class="meta">BBC World News | 12/15 18:22</p>
+    <p class="summary">トランプ米大統領がBBCによる名誉毀損訴訟において、宣誓の下で質問に答えることに同意した。火曜日に弁護士間で合意に達したことを受け、1月19日から宣誓証言に応じる見通しである。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cm5y15nqgyx4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Oklahoma town reels after police force quits following violent traffic stop</a></h3>
+    <p class="meta">BBC World News | 12/15 11:00</p>
+    <p class="summary">オクラホマ州の町で、暴力的な交通検問を受けて警察部隊が辞職し、町が混乱に陥っている。警察官が70歳の女性にスタンガンを使用したことで問題が広がり、各種イベントが中止される事態となっている。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
