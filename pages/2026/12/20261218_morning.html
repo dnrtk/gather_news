@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月18日 朝刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月18日 朝刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月18日 06:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261218_morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">Mistral 5 Nano and Flash</a></h3>
+    <p class="meta">Hacker News | 12/18 03:33</p>
+    <p class="summary">Mistral AIが、エンタープライズ向けの強力なAIプラットフォーム「Mistral 5 Nano and Flash」を発表。オープンモデルを活用し、AIアシスタント、自律型エージェント、マルチモーダルAIのカスタマイズ、微調整、デプロイが可能になります。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake" target="_blank" rel="noopener noreferrer">Bill C-22&#39;s passage is a generational mistake</a></h3>
+    <p class="meta">Hacker News | 12/17 23:24</p>
+    <p class="summary">カナダの法案C-22が可決されました。OpenMediaは、政府が主要な修正案を拒否したことで、今後カナダ国民に多大な悪影響を及ぼす大規模監視や政府の秘密命令が固定化されることになり、世代を超えた過ちであると批判しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">Goodbye Electron: Native desktop and web on Rune</a></h3>
+    <p class="meta">Hacker News | 12/18 00:01</p>
+    <p class="summary">RuneがElectronからRustへ移行し、デスクトップおよびWeb環境のネイティブ化を実現しました。これにより最大100倍の高速化、メモリ消費の大幅な削減、インストーラーサイズの最大40%縮小を達成しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Claude Conjectures</a></h3>
+    <p class="meta">Hacker News | 12/18 02:05</p>
+    <p class="summary">Anthropicは、Claudeを用いて科学者が発見した生物学分野の有望なアイデアを公開するカタログを開設しました。これらの研究を追求するために、総額1億ドルの助成金を提供します。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.seroundtable.com/google-search-login-30-results-42783.html" target="_blank" rel="noopener noreferrer">Google Search now forcing login after 30 results</a></h3>
+    <p class="meta">Hacker News | 12/17 09:17</p>
+    <p class="summary">Google検索が、検索結果の30件目（3ページ目）以降を表示する際にGoogleアカウントへのログインを必須としました。この変更は、30件目以降のクエリを追跡するSEOツールに影響を及ぼしています。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/pandanoir/articles/payment-token-official-name" target="_blank" rel="noopener noreferrer">その個人情報、手放せます。住所を持たずに配送できる設計</a></h3>
+    <p class="meta">Zenn トレンド | 12/17 12:46</p>
+    <p class="summary">個人情報の漏洩リスクを軽減するため、住所情報を持たずに配送を完結させる設計手法についての考察です。決済トークンを用いてカード情報なしで決済する仕組みと同様に、配送においてもトークン化のような設計を活用することで、住所を自社で保存せずに配送を実現できる可能性があります。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/mattn/articles/64c542ce84e5db" target="_blank" rel="noopener noreferrer">Fly.io の Free plan で Nostr リレーを 24 時間 365 日動かし続ける</a></h3>
+    <p class="meta">Zenn トレンド | 12/17 05:46</p>
+    <p class="summary">Fly.ioの無料プランでNostrリレーを運用する際の実践記録です。SQLite運用時のフルリストア問題やデータ欠損を経て、PostgreSQLへ移行した経緯と、その運用上の工夫について解説されています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/sumasate_tec/articles/learn-rdb-storage-management" target="_blank" rel="noopener noreferrer">自作RDBで学ぶストレージ管理</a></h3>
+    <p class="meta">Zenn トレンド | 12/17 05:18</p>
+    <p class="summary">Rustを用いてRDBを自作する中で得たストレージ管理の知見です。特に「Database Design and Implementation」を参考に、DBMSがファイルを扱う際に重要となる「ブロック番号×ブロックサイズ」を用いたファイル上の開始位置の計算についてまとめています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/" target="_blank" rel="noopener noreferrer">Mercor acknowledges customers paused projects after security incident</a></h3>
+    <p class="meta">TechCrunch | 12/17 20:58</p>
+    <p class="summary">Mercor社は、セキュリティインシデントを受け顧客がプロジェクトを一時停止したことを認めました。また、同社の中国事業に関する疑惑については、競合他社の従業員を名乗る匿名アカウントが主張を撤回しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/" target="_blank" rel="noopener noreferrer">Lutnick stands by embattled Nvidia CEO Jensen Huang</a></h3>
+    <p class="meta">TechCrunch | 12/17 20:52</p>
+    <p class="summary">商務長官ハワード・ラトニック氏は、Nvidiaのジェンセン・フアンCEOが国家安全保障を脅かしている事実は認識していないと述べ、同氏を擁護する姿勢を示しました。これに対し、一部の議員からは驚きの声が上がっています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" target="_blank" rel="noopener noreferrer">Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China</a></h3>
+    <p class="meta">TechCrunch | 12/17 19:55</p>
+    <p class="summary">商務長官ラトニック氏は、中国へ密輸されたチップやGPUを無効化（ブリック）するソフトウェアを、チップメーカーに義務付ける方針を示しました。輸出管理対象のチップが禁止地域で使用されることを防ぐ狙いです。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+<section class="tier-4">
+  <h2>⚛️ 量子コンピュータ</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/terra-quantum-submits-confidential-form-f-4-for-3-5-billion-business-combination-with-axiom-intelligence-acquisition-corp-1/" target="_blank" rel="noopener noreferrer">Terra Quantum Submits Confidential Form F-4 for $3.5 Billion Business Combination with Axiom Intelligence Acquisition Corp 1</a></h3>
+    <p class="meta">Quantum Computing Report | 12/17 19:47</p>
+    <p class="summary">Terra Quantum AGは、Axiom Intelligence Acquisition Corp 1との35億ドル規模の企業結合に向け、米国証券取引委員会（SEC）へForm F-4登録届出書を機密提出しました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quantumcomputingreport.com/orca-computing-closes-32-40-9m-usd-million-series-b-appoints-graham-cairns-as-cto-and-advances-proqure-nonlinear-photonic-system/" target="_blank" rel="noopener noreferrer">ORCA Computing Closes £32 ($40.9M USD) Million Series B, Appoints Graham Cairns as CTO, and Advances ProQure Nonlinear Photonic System</a></h3>
+    <p class="meta">Quantum Computing Report | 12/17 19:09</p>
+    <p class="summary">ORCA ComputingがシリーズBラウンドで4,090万ドルを調達し、累計調達額は7,100万ドルとなりました。新CTOにGraham Cairns氏を任命し、データセンター向けのフォトニック量子アクセラレータの開発を加速させます。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Sara Duterte ousted as Philippines vice-president and banned from politics</a></h3>
+    <p class="meta">BBC World News | 12/17 11:20</p>
+    <p class="summary">フィリピンのサラ・ドゥテルテ副大統領が、上院の弾劾裁判により不正蓄財の罪で有罪判決を受け、職を追われるとともに今後の政治活動も禁止されました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c5gm3327y983o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Israel&#39;s new government condemned for advancing plans for 3,000 settler homes</a></h3>
+    <p class="meta">BBC World News | 12/17 15:55</p>
+    <p class="summary">イスラエルの新政府が計画を進めている3,000戸の入植地住宅建設計画に対し、パレスチナ人やイスラエルの平和団体から批判の声が上がっています。新防衛相は入植強化を明言しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing</a></h3>
+    <p class="meta">BBC World News | 12/17 19:29</p>
+    <p class="summary">チップ密輸問題で責任を追及されたラトニック商務長官が、議員らの指摘を「フェイクニュース」と一蹴した公聴会にて、辞任を求める声が上がりました。共和党議員からは「国を傷つけている」との批判も出ています。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
