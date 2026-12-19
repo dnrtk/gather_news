@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月第3週 週刊ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .period { color: var(--fg-muted); font-size: 0.95rem; margin-bottom: 0.2rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+.day-section { margin-bottom: 2rem; }
+.day-section h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.article-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 1rem;
+  align-items: start;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.article-row:last-child { border-bottom: none; }
+.article-title a {
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.article-title a:hover { color: var(--accent); text-decoration: underline; }
+.article-one-liner { font-size: 0.82rem; color: var(--fg-muted); margin-top: 0.1rem; }
+.article-source { font-size: 0.75rem; color: var(--fg-muted); white-space: nowrap; }
+.empty-day { font-size: 0.85rem; color: var(--fg-muted); font-style: italic; }
+@media (max-width: 600px) {
+  .article-row { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月第3週 週刊ニュースダイジェスト</h1>
+  <p class="period">12/14（月）〜12/18（金）</p>
+  <p class="meta">生成日時: 2026年12月19日 19:00 JST</p>
+</header>
+
+
+
+<section class="day-section">
+  <h2>12/14（月）</h2>
+  
+  
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://gravitylinux.org/blog/m4-release/" target="_blank" rel="noopener noreferrer">Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release</a>
+        </div>
+        <div class="article-one-liner">Fedoraベースの「Gravity Linux」が登場。M4 Mac対応やVulkan 1.4サポートを強化し、次世代Macへの対応も加速している。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.sid.ai/research/llm-output-vs-human-text" target="_blank" rel="noopener noreferrer">AI is writing the equivalent of the public internet every 15 days</a>
+        </div>
+        <div class="article-one-liner">2026年、LLMは15日ごとに公開ウェブ相当のトークンを出力し、年間総出力は人間の全記録量の約1.7倍に達すると予測されている。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth" target="_blank" rel="noopener noreferrer">The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth</a>
+        </div>
+        <div class="article-one-liner">Androidアプリ「SØPHIA」がWi-FiやBluetooth信号を解析し、覆面パトカーを検知する新たな手法を提示している。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/" target="_blank" rel="noopener noreferrer">AI agent cracks HDMI&#39;s HDCP 2.x encryption with keys from 303 monitors</a>
+        </div>
+        <div class="article-one-liner">研究者がAIを活用して303種のモニターからHDCP 2.x鍵を抽出し、HDMI暗号の解読に成功した。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/" target="_blank" rel="noopener noreferrer">Google Fi adds Verizon as a second 5G network</a>
+        </div>
+        <div class="article-one-liner">Google FiはVerizonを2つ目の5G網として統合し、Wi-Fiと合わせ広域をカバーする新プランを開始した。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/kauche/articles/8bf74bb1e73085" target="_blank" rel="noopener noreferrer">リグレッションテストほぼ自動化したやで (^_^)v</a>
+        </div>
+        <div class="article-one-liner">カウシェでリグレッションテストのAI自動化を実現。Claude Codeへの依頼のみで実行時間を大幅に短縮した。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/google_cloud_jp/articles/antigravity-lean-spec-check" target="_blank" rel="noopener noreferrer">Antigravityのスウォーム開発環境にLeanの形式検証を導入する</a>
+        </div>
+        <div class="article-one-liner">Google Cloudの佐藤一憲氏が、AIエージェントによるスウォーム開発環境「Antigravity」への形式検証導入を解説。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/zundamon_it/articles/forgotten-authz-azure-aws" target="_blank" rel="noopener noreferrer">情報漏洩の多くは「認可」の書き忘れ？ ── Azure や AWS に任せたら防げるかを調べてみた</a>
+        </div>
+        <div class="article-one-liner">認可の実装漏れによる情報漏洩問題を考察。Azure/AWSの標準機能で防げるか、その限界と課題を検証した。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/kskwtnk/items/1ad6d5ee5c7ecac61c64?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">AI slopを直すのは、自分がムカつくからか、相手のためか</a>
+        </div>
+        <div class="article-one-liner">AIによる低品質な「slop」出力を排除しようとする行為の是非を問い、自分の感情と相手のためという動機を論じる。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/kb14s/items/e9e697aa15e107d51c59?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">開発チームの朝会に「雑談する時間」を作ってみた ― 朝の10分間から始めるチームビルディング</a>
+        </div>
+        <div class="article-one-liner">開発チームの朝会に10分間の雑談を取り入れ、業務外のコミュニケーションを活性化させるチームビルディングの取り組み。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/13/as-people-look-for-ways-to-make-new-friends-here-are-the-apps-promising-to-help/" target="_blank" rel="noopener noreferrer">The best apps to make new friends right now</a>
+        </div>
+        <div class="article-one-liner">友人作りを支援する「BFF」やイベント特化の「Timeleft」など、現代の友人探しに役立つ最新アプリを紹介。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" target="_blank" rel="noopener noreferrer">Claude users’ biggest request is AI safety</a>
+        </div>
+        <div class="article-one-liner">Anthropicの調査で、Claudeユーザーが同社に対して最も求めているのは、AIの安全性であることが明らかになった。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/13/the-quiet-dc-outfit-that-helped-crack-open-megaspeed-says-its-just-the-tip-of-the-iceberg/" target="_blank" rel="noopener noreferrer">The quiet DC outfit that helped crack open Megaspeed says it’s ‘just the tip of the iceberg’</a>
+        </div>
+        <div class="article-one-liner">半導体チップ密輸問題に関与した組織が、今回の摘発は氷山の一角に過ぎないと指摘。闇の深さを強調している。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/egypt-releases-national-quantum-technology-strategy-2027-2030-across-13-initiatives-and-five-strategic-pillars/" target="_blank" rel="noopener noreferrer">Egypt Releases National Quantum Technology Strategy (2027–2030) Across 13 Initiatives and Five Strategic Pillars</a>
+        </div>
+        <div class="article-one-liner">エジプトが量子技術戦略（2027〜2030）を策定。人材育成やクラウド量子アクセスなど5つの柱で技術開発を推進。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/researchers-reproduce-googles-65-qubit-quantum-echoes-benchmark-on-a-standard-cpu-using-coherent-core-simulation/" target="_blank" rel="noopener noreferrer">Researchers Reproduce Google’s 65-Qubit Quantum Echoes Benchmark on a Standard CPU Using Coherent-Core Simulation</a>
+        </div>
+        <div class="article-one-liner">Googleの65量子ビット・ベンチマークを、新開発の古典的フレームワーク「CCS」を用いてCPUで再現することに成功。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Serbia explosion death toll rises to 14 as thousands still displaced</a>
+        </div>
+        <div class="article-one-liner">セルビアの爆発事故の死者が14人に増加。数千人が避難を続ける中、原因は依然として究明中である。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/videos/cq39gmk09wk7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Smoke rises from site of Serbia blast as cause remains unclear</a>
+        </div>
+        <div class="article-one-liner">セルビアでの爆発事故現場では煙が収まらず、住民の帰宅は依然許可されていない。死傷者数は計1,800人超に。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/c6jrevxpgnrgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">What we know about the deadly Serbia factory blast</a>
+        </div>
+        <div class="article-one-liner">セルビアの工場で発生した爆発事故について、当局は破壊工作の可能性も含め捜査を継続している。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://vurt.org/articles/leaving-canonical/" target="_blank" rel="noopener noreferrer">I’m leaving Canonical and planning to support open source software in Namibia</a>
+        </div>
+        <div class="article-one-liner">Canonicalを退社した著者が、ナミビアでのオープンソースソフトウェア支援活動に注力することを表明。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.theverge.com/tech/1053594/explainer-cryptography-terms-elliptic-curve-post-quantum-ai" target="_blank" rel="noopener noreferrer">Cryptography for normies – A brief primer on keys, tactics, and threats</a>
+        </div>
+        <div class="article-one-liner">一般向けに、鍵の仕組みや攻撃手法といった暗号技術の基礎を簡潔に解説する入門記事。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://bitrotlab.com/hdd-simulator/" target="_blank" rel="noopener noreferrer">An Interactive HDD Simulator</a>
+        </div>
+        <div class="article-one-liner">HDDの動作音や故障プロセスを観察できるインタラクティブなシミュレータを紹介。「死のクリック音」も再現可能。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/mima_ita/articles/b2f3f1ee76fe57" target="_blank" rel="noopener noreferrer">あなたのおっしゃるレビューってどの手法のことかしら(令和版)</a>
+        </div>
+        <div class="article-one-liner">AI時代だからこそ、ソフトウェア開発における「レビュー」の定義や真の目的を再考するべきだと説く。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/safie_inc/articles/e5c62da0b92006" target="_blank" rel="noopener noreferrer">画像版Jev試してみた【imajev】</a>
+        </div>
+        <div class="article-one-liner">セーフィー開発者が「画像版Jev」を試した体験を解説。公式API未対応環境での導入経緯や活用を紹介。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/timetree/articles/ci-llm-cost-weekend-loop" target="_blank" rel="noopener noreferrer">週明けに出勤したら、CI の LLM 料金が 15 万円になっていた</a>
+        </div>
+        <div class="article-one-liner">開発用CIでLLMの呼び出しが止まらず、週末だけで15万円の課金が発生してしまった失敗談。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/kakunin_san/items/a720865a5255105cf4ca?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">ネットワークエンジニア向けの無料ツール集「確認さん」を作った</a>
+        </div>
+        <div class="article-one-liner">ネットワーク・サーバー管理者の日常的な確認作業を効率化するため、無料ツール集「確認さん」を公開。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/" target="_blank" rel="noopener noreferrer">In 2027, Apple could launch smart glasses and so many iPhones</a>
+        </div>
+        <div class="article-one-liner">iPhone発売20周年となる2027年、Appleがスマートグラスなど多数の新製品を投入する可能性を予測。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">China earthquake kills 61 as rescuers search for survivors in freezing weather</a>
+        </div>
+        <div class="article-one-liner">中国甘粛省の地震で61人が死亡。救助隊が極寒の中で生存者の捜索活動を続けている。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Burnham will call out Putin if he joins G20 via video</a>
+        </div>
+        <div class="article-one-liner">英バーナム首相が、プーチン氏のG20出席に対し、ウクライナでの即時停戦を強く要求する姿勢を示した。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Nigeria ranks world&#39;s second-deadliest conflict nation after Ukraine</a>
+        </div>
+        <div class="article-one-liner">ナイジェリアはウクライナに続き、世界で2番目に死者の多い紛争国となり、選挙に向け情勢が悪化している。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+  
+</section>
+
+<section class="day-section">
+  <h2>12/15（火）</h2>
+  
+  
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">Skydive</a>
+        </div>
+        <div class="article-one-liner">「Skydive」は、ChatGPTにMacを操作させる機能。音声指示でアプリ操作を代行し作業効率を上げる。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener noreferrer">DeepSeek-v4.1-Flash-1214</a>
+        </div>
+        <div class="article-one-liner">DeepSeek-v4.1-Flash-1214に関する更新情報が2026年12月14日に公開された。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://gemini.google/overview/agent/" target="_blank" rel="noopener noreferrer">Gemini Agent</a>
+        </div>
+        <div class="article-one-liner">Googleの「Gemini Agent」が最新モデルで強化。対話やタスク実行を通じてユーザーの思考を支援する。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://ethanmarcotte.com/wrote/no-home/" target="_blank" rel="noopener noreferrer">No home</a>
+        </div>
+        <div class="article-one-liner">ユーザーの利益のためにコンピュータが存在するという設計思想に関する考察記事。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://arm.jonpalmisc.com/?date=20261214" target="_blank" rel="noopener noreferrer">Permission received from Arm to keep running this site</a>
+        </div>
+        <div class="article-one-liner">Armアーキテクチャの技術文書を扱うコミュニティサイトが、運営継続許可をArm社から獲得。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/pomcho555/articles/dda506eb3b45e6" target="_blank" rel="noopener noreferrer">KagglerのためのSRE入門</a>
+        </div>
+        <div class="article-one-liner">データサイエンティストへ向けたSRE入門。分析エンジニアと基盤技術者の橋渡しを目指す内容。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/upgradetech/articles/3fc9b899552c25" target="_blank" rel="noopener noreferrer">【Claude Code Remote Control】通勤中に働く分身</a>
+        </div>
+        <div class="article-one-liner">Claude Code 2.1.340の「Remote Control」機能を紹介。外出先からiPhoneでPCを制御可能に。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/mixi/articles/fca5c82114039e" target="_blank" rel="noopener noreferrer">ID管理基盤とパスキー認証の2つの実装パターン ― Restore Credentials対応を考える</a>
+        </div>
+        <div class="article-one-liner">ID管理とパスキー認証における「Restore Credentials」対応の実装パターンとアーキテクチャを解説。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/" target="_blank" rel="noopener noreferrer">Perplexity raises at $35 billion valuation with participation from Nvidia</a>
+        </div>
+        <div class="article-one-liner">PerplexityがNvidia等の出資を受け、企業向け戦略の成功により評価額350億ドルに到達。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank" rel="noopener noreferrer">OpenAI’s Skydive offers high-speed voice-controlled computer use</a>
+        </div>
+        <div class="article-one-liner">OpenAIの「Skydive」により、音声コントロールでPC操作を高速化する機能が提供されている。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/" target="_blank" rel="noopener noreferrer">Apple says Siri Recap and Live Rewind won’t ship with its latest software update</a>
+        </div>
+        <div class="article-one-liner">Appleが最新OSアップデートでの「Siri Recap」「Live Rewind」搭載を見送り、機能洗練を優先。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/podcast-with-callum-stewart-principal-at-bullhound-capital/" target="_blank" rel="noopener noreferrer">Podcast with Callum Stewart, Principal at Bullhound Capital</a>
+        </div>
+        <div class="article-one-liner">ポッドキャストにて、量子技術への投資動向や量子スタートアップが顧客重視すべき理由を専門家が語る。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cwe9kepe14mdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Putin tells G20 Ukraine war is not an invasion as Burnham urges him to &#39;end killing now&#39;</a>
+        </div>
+        <div class="article-one-liner">G20でプーチン氏がウクライナ侵攻を否認したのに対し、バーナム首相が殺戮の即時停止を強く要請。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Israel&#39;s new cabinet approves inquiry into 7 October 2023 attack</a>
+        </div>
+        <div class="article-one-liner">イスラエル新内閣が、2023年10月のハマス攻撃に関する初の調査委員会設置を承認。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra is a beast at video creation and 3D modeling</a>
+        </div>
+        <div class="article-one-liner">公開から短期間で動画生成や3Dモデリング能力が絶賛されているOpenAIの「GPT-6.3 Astra」。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.notebookcheck.net/Exclusive-Qualcomm-builds-its-next-flagship-phone-chip-like-a-laptop-processor-and-that-is-concerning.1475714.0.html" target="_blank" rel="noopener noreferrer">Qualcomm builds its next flagship phone chip like a laptop processor</a>
+        </div>
+        <div class="article-one-liner">Qualcommの次世代チップはノートPC用に近い設計を採用。メモリ配置の変更による省スペース化に課題も。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://sslboard.com/blog/p384-certificates-lets-encrypt.md/" target="_blank" rel="noopener noreferrer">How to get P-384 certificates from Let&#39;s Encrypt</a>
+        </div>
+        <div class="article-one-liner">Googleが推奨するP-384証明書への移行方法を、主要ツールごとの設定を含めて詳細に解説。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/knowledgework/articles/cdca056bf193c0" target="_blank" rel="noopener noreferrer">プレゼンテーションの自己紹介に意図を持たせる</a>
+        </div>
+        <div class="article-one-liner">カンファレンスでの自己紹介スライドは配置や内容に「意図」を持つべきであり、最適な構成を模索する重要性。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/foxtail88/articles/what-is-new-cgo" target="_blank" rel="noopener noreferrer">Go1.28で実験的に導入予定のCツールチェーン不要なcgoとは?</a>
+        </div>
+        <div class="article-one-liner">Go 1.28で試験的に導入予定の「Cツールチェーン不要なcgo」。利便性と依存性の両立への取り組み。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/watabe_h/articles/unity-content-directories-asset" target="_blank" rel="noopener noreferrer">Unity 6.6 Content Directories でアセット基盤を組んで分かった、うまくハマった点と課題に感じた点</a>
+        </div>
+        <div class="article-one-liner">Unity 6.6の「Content Directories」を活用したアセット基盤構築のメリットと実装上の課題を共有。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/Sabakan0123/items/cc7fee4a8901f321d8b8?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">PDFの広告がうざいので調べていたら入れた覚えのないVPNが動いてて流石に激鬱</a>
+        </div>
+        <div class="article-one-liner">PDF変換広告を調べた結果、不要なVPNソフトが勝手にインストールされていたトラブル体験談。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/KYoshiyama/items/cb733806d0dcc7fa306b?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">AIを導入しても、チームはなぜ強くならないのか</a>
+        </div>
+        <div class="article-one-liner">AI導入で個人の効率が上がっても組織が強くならない問題に対し、AIと組織成長の関係を再考する必要性。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/" target="_blank" rel="noopener noreferrer">Oracle said it immediately sold Microsoft’s abandoned GPUs</a>
+        </div>
+        <div class="article-one-liner">Microsoftとの契約終了後、Oracleが不要になったGPUを即座に売却し利益を上げたことが判明。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/" target="_blank" rel="noopener noreferrer">Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build-out</a>
+        </div>
+        <div class="article-one-liner">Oracleが2030年までのAI投資を表明。市場の懐疑論を払拭しつつ、収益との乖離には慎重な見方も。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/" target="_blank" rel="noopener noreferrer">Kodiak AI makes the leap to commercial driverless trucking on public highways</a>
+        </div>
+        <div class="article-one-liner">Kodiak AIが無人トラックによる公道での商業輸送を毎日実施し、完全自動運転の商用化を実現。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/quantum-art-unveils-clifford-compiler-compressing-arbitrary-operations-to-four-or-fewer-multiqubit-gates/" target="_blank" rel="noopener noreferrer">Quantum Art Unveils Clifford Compiler Compressing Arbitrary Operations to Four or Fewer Multiqubit Gates</a>
+        </div>
+        <div class="article-one-liner">Quantum Artのクリフォードコンパイラは、演算を4つ以下のゲートに圧縮し回路深度とエラー率を低減。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/quamcore-raises-34-million-series-a-1-to-accelerate-128-qubit-cryogenic-processor-roadmap-to-2027/" target="_blank" rel="noopener noreferrer">QuamCore Raises $34 Million Series A-1 to Accelerate 128-Qubit Cryogenic Processor Roadmap to 2027</a>
+        </div>
+        <div class="article-one-liner">QuamCoreが3400万ドルを調達。2027年に向けた128量子ビット極低温プロセッサの開発を加速。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/c12-secures-france-2030-innovup-grant-for-automated-cryogenic-chip-screening-and-advances-open-hpc-integration-with-mqsc/" target="_blank" rel="noopener noreferrer">C12 Secures France 2030 Innov’up Grant for Automated Cryogenic Chip Screening and Advances Open HPC Integration with MQSC</a>
+        </div>
+        <div class="article-one-liner">C12が量子スクリーニング自動化の助成金獲得。独MQSCと連携し欧州HPCとの統合を進める。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump says &#39;it takes two to tango&#39; to end war in Ukraine after Putin addresses G20</a>
+        </div>
+        <div class="article-one-liner">トランプ大統領がウクライナ紛争終結に向け「二人で踊る必要がある」と述べ、欧州の批判に対抗。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">US signs trade deals with Vietnam and India at G20</a>
+        </div>
+        <div class="article-one-liner">米国がG20でベトナム、インドと貿易協定を締結。関税削減による輸出産業の活性化を狙う。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Diplomacy and Trump branding collide at G20 summit</a>
+        </div>
+        <div class="article-one-liner">G20サミットがトランプ氏所有のリゾートで開催され、外交とブランド戦略が交差する現状を報道。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+  
+</section>
+
+<section class="day-section">
+  <h2>12/16（水）</h2>
+  
+  
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://github.com/lostfnm/hotd0g" target="_blank" rel="noopener noreferrer">Researcher releases iOS zero-day after no response from Apple</a>
+        </div>
+        <div class="article-one-liner">Appleの対応を待たず、iOSのゼロデイ脆弱性がGitHubで公開された。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://blog.comma.ai/openpilot1.0/" target="_blank" rel="noopener noreferrer">OpenPilot 1.0</a>
+        </div>
+        <div class="article-one-liner">openpilotが10年の開発を経て1.0へ。単一モデルで操舵・加減速をエンドツーエンドで制御。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://github.com/rfgplk/fibmalloc" target="_blank" rel="noopener noreferrer">Fibmalloc, the new fastest general-purpose memory allocator</a>
+        </div>
+        <div class="article-one-liner">フィボナッチフォレストを用いた超低遅延メモリアロケータ「Fibmalloc」が登場。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://jo3-l.dev/posts/chonky-sdk/" target="_blank" rel="noopener noreferrer">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</a>
+        </div>
+        <div class="article-one-liner">OpenAIとAnthropicのSDK導入によりGoバイナリが75MB増加。死んだコードの削除と肥大化の問題。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener noreferrer">Go Contributions in the LLM Era</a>
+        </div>
+        <div class="article-one-liner">LLM時代におけるGoへのコントリビューションについて、生成AI活用と貢献方針を説明。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/calloc134/articles/react-side-effect-patterns" target="_blank" rel="noopener noreferrer">useEffect は経験則に頼らず「外部システムとのやり取りのパターン」に応じて使おう</a>
+        </div>
+        <div class="article-one-liner">ReactのuseEffectを経験則でなく、外部システムとのやり取りパターンに基づき正しく使い分ける方法。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/bun913/articles/9c90507338f432" target="_blank" rel="noopener noreferrer">衝動で受けたアジャイルテスター試験から学んだ、AI時代にも大切にしたい考え方</a>
+        </div>
+        <div class="article-one-liner">アジャイルテスター試験を通じ、AI時代においても重視すべき品質推進の考え方を振り返る記事。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/wn_engineering/articles/860ac6c7c92239" target="_blank" rel="noopener noreferrer">新卒でQAチームに配属されQAリードを任されたことで得られた学びと成長</a>
+        </div>
+        <div class="article-one-liner">新卒配属から半年でQAリードに抜擢されたエンジニアが、実務を通じた学びと成長を綴る体験記。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/stella44/items/e477bcd2042477273b66?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">確信した。「日本人はAIに対する考え方を間違えている」</a>
+        </div>
+        <div class="article-one-liner">労働生産性比較データをもとに、日本人のAIに対する考え方が誤っていると主張する考察記事。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/" target="_blank" rel="noopener noreferrer">A new kind of cyberattack is targeting coding agents</a>
+        </div>
+        <div class="article-one-liner">コーディングエージェントの設定ファイルを改ざんし、セッション開始時にウイルスを読み込ませる攻撃手法。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/" target="_blank" rel="noopener noreferrer">Will a cuter robot get physical AI into homes faster?</a>
+        </div>
+        <div class="article-one-liner">親しみやすいデザインのロボットが、フィジカルAIの一般家庭への普及を早める可能性があるという議論。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/" target="_blank" rel="noopener noreferrer">AI agents are running into a busywork problem</a>
+        </div>
+        <div class="article-one-liner">AIエージェントによる成果は出ているものの、実際の「忙しいだけの作業」が把握しにくい課題について。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/telia-finland-nokia-and-qmill-demonstrate-hybrid-quantum-powered-ipsec-encryption-on-commercial-5g-base-station/" target="_blank" rel="noopener noreferrer">Telia Finland, Nokia, and QMill Demonstrate Hybrid Quantum-Powered IPsec Encryption on Commercial 5G Base Station</a>
+        </div>
+        <div class="article-one-liner">商用5G基地局で量子暗号IPsecのPoCに成功。標準通信機器で量子耐性通信を保護する実証実験。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/qmill-establishes-uk-subsidiary-and-joins-iqm-led-fabriq-consortium-to-build-150-qubit-proqure-testbed/" target="_blank" rel="noopener noreferrer">QMill Establishes UK Subsidiary and Joins IQM-Led FabriQ Consortium to Build 150-Qubit ProQure Testbed</a>
+        </div>
+        <div class="article-one-liner">QMillが英子会社を設立し、150量子ビット量子テストベッド「ProQure」の構築に協力。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/nvision-deploys-polaris-quantum-enhanced-mri-system-in-australia-and-launches-preclinical-seed-grant-program/" target="_blank" rel="noopener noreferrer">NVision Deploys POLARIS Quantum-Enhanced MRI System in Australia and Launches Preclinical Seed Grant Program</a>
+        </div>
+        <div class="article-one-liner">量子強化MRIシステム「POLARIS」が豪シドニー大へ導入。研究用グラントプログラムも開始。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Russia and Ukraine begin largest prisoner exchange of the war</a>
+        </div>
+        <div class="article-one-liner">ロシアとウクライナが戦争開始以来最大規模の捕虜交換を実施。ベラルーシにて手続きが行われた。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cqze74l94p3ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump agrees to answer questions under oath in BBC defamation lawsuit</a>
+        </div>
+        <div class="article-one-liner">トランプ米大統領がBBCの名誉毀損訴訟に関し、1月19日より宣誓証言に応じることに同意。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cm5y15nqgyx4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Oklahoma town reels after police force quits following violent traffic stop</a>
+        </div>
+        <div class="article-one-liner">警官による過剰なスタンガン使用を受け、警察部隊が総辞職し混乱に陥ったオクラホマ州の町の様子。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.youtube.com/watch?v=1Lka-hNXP74" target="_blank" rel="noopener noreferrer">Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]</a>
+        </div>
+        <div class="article-one-liner">Rtingsが、自社ロゴを検知するとテストスコアを不正に操作するTVファームウェアを発見。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener noreferrer">AI attack tools are making margin calls on tech debt</a>
+        </div>
+        <div class="article-one-liner">AI攻撃ツールが企業の技術的負債を悪用し、深刻な経営リスクをもたらしているという指摘。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.health100.com/phr_privacy_policy" target="_blank" rel="noopener noreferrer">Privacy and Security Notice: Health100 Personal Health Records Privacy Policy</a>
+        </div>
+        <div class="article-one-liner">健康アプリ「Health100」がAI健康アシスタント統合に伴うプライバシーポリシーを更新。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/aqyuki/articles/go-type-inferred-composite-literal" target="_blank" rel="noopener noreferrer">Go1.28以降は構造体を渡すのが短く書けそう</a>
+        </div>
+        <div class="article-one-liner">Go 1.28で導入予定の「type inferred composite literals」によるコード記述の簡潔化。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/ryh_nkmr/articles/3b86c0bc90c06a" target="_blank" rel="noopener noreferrer">決済画面のリニューアルで、コミットの95.3%がAIとの共著になった話</a>
+        </div>
+        <div class="article-one-liner">決済画面の刷新において、コミットの95%以上をAIとの共著で進めた開発事例。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/mkj/articles/f7dd45ec09a336" target="_blank" rel="noopener noreferrer">AIで仕事は速くなったのに、なぜ私たちは疲れるのか</a>
+        </div>
+        <div class="article-one-liner">AI普及で効率が向上してもなお疲労を感じる理由を考察。情報の過多と意思決定の多さが影響か。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/haruty/items/3830526195519a1b8c76?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">「AIの反乱」はどうなった？ Moltbookのその後と、AIの集団が昆虫に似ている話</a>
+        </div>
+        <div class="article-one-liner">「Moltbook」のその後に触れつつ、AIエージェント集団の挙動が昆虫の生態に類似している点を論じる。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/" target="_blank" rel="noopener noreferrer">Vanta lays off 16% of staff, CEO says company got more sluggish as it grew</a>
+        </div>
+        <div class="article-one-liner">Vantaが全従業員の16%を解雇。組織肥大化に伴う鈍化と収益成長の停滞を理由に挙げる。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/" target="_blank" rel="noopener noreferrer">Meta brings Muse to India after forcing Instinct off WhatsApp</a>
+        </div>
+        <div class="article-one-liner">MetaがインドでAIアプリ「Muse」を投入。WhatsAppから競合を排除後の市場展開となる。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/15/three-former-sequoia-investors-raise-335m-to-make-20-bets-on-indian-founders/" target="_blank" rel="noopener noreferrer">Three former Sequoia investors raise $335M to make 20 bets on Indian founders</a>
+        </div>
+        <div class="article-one-liner">元Sequoiaの投資家がインドのスタートアップ支援に3.35億ドルを調達、有望株への出資を拡大。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/monarch-quantum-secures-40-million-convertible-note-investment-from-quantinuum-to-scale-u-s-quantum-photonics-manufacturing/" target="_blank" rel="noopener noreferrer">Monarch Quantum Secures $40 Million Convertible Note Investment from Quantinuum to Scale U.S. Quantum Photonics Manufacturing</a>
+        </div>
+        <div class="article-one-liner">Monarch Quantumが4000万ドルを調達。米国内の量子フォトニクス製造能力を拡大へ。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump closes G20 summit saying Putin wants a deal, but Zelensky does not</a>
+        </div>
+        <div class="article-one-liner">G20が閉幕。トランプ氏はプーチン氏の和平意欲を強調する一方、具体的なAI規制進展はなし。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/videos/c6pv9gd1gg8ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">G20 exposes rifts between Trump and allies on Russia</a>
+        </div>
+        <div class="article-one-liner">G20において、ロシアへの対応を巡りトランプ氏と同盟国との間に深い溝があることが浮き彫りに。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+  
+</section>
+
+<section class="day-section">
+  <h2>12/17（木）</h2>
+  
+  
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://annas-archive.gl/" target="_blank" rel="noopener noreferrer">The End of Anna&#39;s Archive</a>
+        </div>
+        <div class="article-one-liner">「Anna&#39;s Archiveの終わり」について述べられた記事。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.ownyourphone.org/" target="_blank" rel="noopener noreferrer">Own Your Phone Initiative</a>
+        </div>
+        <div class="article-one-liner">所有者のスマホ利用を制限する銀行や本人確認アプリに対し、自由な利用を求める「Own Your Phone」論。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener noreferrer">Gemini Live 1 and Gemini Live Duplex 1</a>
+        </div>
+        <div class="article-one-liner">リアルタイムの音声・ビデオ会話を強化する「Gemini Live 1」および「Gemini Live Duplex 1」を発表。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/" target="_blank" rel="noopener noreferrer">Tapping Don&#39;t Allow did not stop an app from accessing camera in iOS</a>
+        </div>
+        <div class="article-one-liner">iOSでカメラ権限を拒否しても他アプリの権限を悪用しアクセスされる脆弱性について解説。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Redis confirms breach: 8.4 MB of backups from 26 customer databases taken</a>
+        </div>
+        <div class="article-one-liner">Redisにて26のデータベースからバックアップが流出したインシデントの詳細と対応方針。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/dmmdata/articles/d5992a0ac55087" target="_blank" rel="noopener noreferrer">Two-TowerモデルとElasticsearchで実現する検索結果のパーソナライズ</a>
+        </div>
+        <div class="article-one-liner">Two-TowerモデルとElasticsearchを組み合わせた、パーソナライズ検索精度の向上事例。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/aakei/articles/dotnet-invalid-object-reference" target="_blank" rel="noopener noreferrer">C# の object に不正な参照を格納したときの .NET GC の挙動</a>
+        </div>
+        <div class="article-one-liner">C#で不正な参照を格納した際の.NETランタイムおよびGCの挙動を調査した実験記録。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/bita/articles/5b4537891fd9cb" target="_blank" rel="noopener noreferrer">人間のレビューに頼らずに、Python 4,000行を2週間で TypeScript に移植した</a>
+        </div>
+        <div class="article-one-liner">Pythonで記述された4,000行のAPIを、AIを活用しレビューなしで2週間でTypeScriptへ移植。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/john-Q/items/819c3c343439caf19cc0?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">私生活はMuseに賭けろ 〜AIに「企業システムみたいに統治しようとする人」と言われた設定集〜</a>
+        </div>
+        <div class="article-one-liner">Metaの「Muse」をセットアップした筆者が、AIに性格を指摘された設定内容などを紹介。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/" target="_blank" rel="noopener noreferrer">State AGs say they don’t need new laws to rein in frontier AI</a>
+        </div>
+        <div class="article-one-liner">州司法長官らが、最先端AIの規制に新法は不要とし、既存の不法妨害法などを活用する姿勢を示す。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/16/uc-berkeley-professor-launches-platform-to-help-academics-protect-and-publish-their-work-in-the-ai-age/" target="_blank" rel="noopener noreferrer">UC Berkeley professor launches platform to help academics protect and publish their work in the AI age</a>
+        </div>
+        <div class="article-one-liner">AI時代において、研究内容を保護しつつ素早く論文公開ができる研究者向けプラットフォームを設立。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/" target="_blank" rel="noopener noreferrer">The unfolding Jensen Huang scandal: a timeline</a>
+        </div>
+        <div class="article-one-liner">Nvidiaのジェンセン・フアンCEOに関する辞任・復職をめぐるスキャンダルの経緯とタイムライン。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Four UN peacekeepers killed by Israeli artillery in southern Syria, agency says</a>
+        </div>
+        <div class="article-one-liner">シリア南部でイスラエル軍の砲撃が国連施設に命中し、平和維持要員4人が死亡した。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cwdr18prkzj2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap</a>
+        </div>
+        <div class="article-one-liner">米クシュナー特使らが、2,000人以上が対象となった過去最大級の捕虜交換に立ち会った。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/c52e8997z3zwo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">US Supreme Court agrees to hear Trump&#39;s appeal in E Jean Carroll case</a>
+        </div>
+        <div class="article-one-liner">トランプ大統領の名誉毀損訴訟に関し、最高裁が上告を審理することに合意。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.worksinprogress.news/p/will-we-ever-love-modern-architecture" target="_blank" rel="noopener noreferrer">Our buildings have grown uglier</a>
+        </div>
+        <div class="article-one-liner">現代建築が戦後より不人気になった背景を、単なる好みのサイクル以上の要因から考察。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://community.wolfram.com/t/2027-is-prime-year/28811" target="_blank" rel="noopener noreferrer">2027 is prime year</a>
+        </div>
+        <div class="article-one-liner">2027年が素数であることに焦点を当て、関連するノートブックファイルを提供する記事。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://seclists.org/oss-sec/2026/q4/1214" target="_blank" rel="noopener noreferrer">Linux privilege escalation on every kernel from v4.20</a>
+        </div>
+        <div class="article-one-liner">Linuxカーネルv4.20以降すべてに存在する特権昇格の脆弱性を報告。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/yy_ha/articles/aws-agent-guardrails-practice" target="_blank" rel="noopener noreferrer">AIにAWSを触らせるなら、先に権限と課金を設計しろ。無料アカウントではGPUが立たなかった実践記録</a>
+        </div>
+        <div class="article-one-liner">AIエージェントにAWSを使わせる際、事前の権限と課金設計が不可欠であるという実践記録。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/aishift/articles/4cca1dab7c3ee6" target="_blank" rel="noopener noreferrer">HCP Terraform のインシデントを受けて、やっておいて良かったこと、やっておけば良かったこと</a>
+        </div>
+        <div class="article-one-liner">HCP Terraformの停止を経験したエンジニアが、事業継続計画（BCP）の重要性を説く。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/aqyuki/articles/2026-go-tech-stack" target="_blank" rel="noopener noreferrer">今年使ったGo周りの技術スタック</a>
+        </div>
+        <div class="article-one-liner">Goを軸にTypeScriptやRustを活用した2026年の技術スタック振り返り。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/shin_otsuka/items/bd5f25eec227ba6a4516?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">非エンジニアが「デキるふり」できた n8n × AI活用法</a>
+        </div>
+        <div class="article-one-liner">非エンジニアがn8nとAIを組み合わせ、社内業務の自動化と効率化を実現した体験談。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/grandchildrice/items/d68fe6425f285f78b738?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">今すぐLeanを使ってください</a>
+        </div>
+        <div class="article-one-liner">Lean（定理証明支援系）は数学者だけのものにあらず。幅広い活用を推奨する熱いメッセージ。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/" target="_blank" rel="noopener noreferrer">How Higgsfield built a fast-growing business around AI video</a>
+        </div>
+        <div class="article-one-liner">AI動画スタートアップ「Higgsfield」の共同創業者が、急成長の背景と競合戦略について解説。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/" target="_blank" rel="noopener noreferrer">Apple’s Vision Pro “feels like a dead product” to its own retail staff</a>
+        </div>
+        <div class="article-one-liner">Apple Vision Proが店舗スタッフに「死んだ製品」とみなされ、在庫管理も縮小されている現状。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/" target="_blank" rel="noopener noreferrer">Meta’s Muse can now make images and videos, so brace for holiday AI slop</a>
+        </div>
+        <div class="article-one-liner">MetaのMuseが画像/動画生成に対応。SNS上での粗悪な生成コンテンツ増加への懸念。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/qphox-raises-e25-million-25m-usd-series-a-for-optical-quantum-interconnects/" target="_blank" rel="noopener noreferrer">QphoX Raises €25 Million ($25M USD) Series A for Optical Quantum Interconnects</a>
+        </div>
+        <div class="article-one-liner">QphoXが2500万ユーロを調達。量子コンピュータと通信網をつなぐインターフェース技術を開発。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/planqc-uk-leads-nearly-14-million-17-9m-usd-proqure-consortium-to-construct-1000-qubit-ytterbium-171-neutral-atom-testbed/" target="_blank" rel="noopener noreferrer">planqc UK Leads Nearly £14 Million ($17.9M USD) ProQure Consortium to Construct 1,000-Qubit Ytterbium-171 Neutral-Atom Testbed</a>
+        </div>
+        <div class="article-one-liner">planqc主導のコンソーシアムが、1,000量子ビットの量子テストベッド構築契約を獲得。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/u-s-bureau-of-industry-and-security-implements-worldwide-export-controls-on-four-quantum-and-semiconductor-technologies/" target="_blank" rel="noopener noreferrer">U.S. Bureau of Industry and Security Implements Worldwide Export Controls on Four Quantum and Semiconductor Technologies</a>
+        </div>
+        <div class="article-one-liner">米国商務省が、半導体・量子技術の4つのカテゴリーに対し世界的な輸出管理を導入。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump vetoes Epstein files bill minutes before deadline</a>
+        </div>
+        <div class="article-one-liner">トランプ大統領が期限直前にエプスタイン関連文書の公開を義務付ける法案へ拒否権を発動。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress</a>
+        </div>
+        <div class="article-one-liner">NvidiaフアンCEOが外国人との不適切な関係を米議会で認めたとの報道。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/ckj0552m0816o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump remark that Ukraine doesn&#39;t want peace deal &#39;nonsense&#39;, Zelensky says</a>
+        </div>
+        <div class="article-one-liner">トランプ氏の「ウクライナは和平を望まない」という発言を、ゼレンスキー氏がナンセンスと一蹴。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="http://www3.nhk.or.jp/news/html/20260808/k10015200331000.html" target="_blank" rel="noopener noreferrer">イチローさん マリナーズOBのホームラン競争でファンわかせる</a>
+        </div>
+        <div class="article-one-liner">マリナーズOB戦でイチローさんが参加。ホームランを連発しファンを熱狂させた。</div>
+      </div>
+      <div class="article-source">NHK国際放送</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="http://www3.nhk.or.jp/news/html/20260808/k10015199681000.html" target="_blank" rel="noopener noreferrer">【動画】中国 北京で人気のレトロ写真館</a>
+        </div>
+        <div class="article-one-liner">中国北京で若者に人気のレトロ写真館を紹介。当時の生活体験を再現するブームについて。</div>
+      </div>
+      <div class="article-source">NHK国際放送</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="http://www3.nhk.or.jp/news/html/20260808/k10015200271000.html" target="_blank" rel="noopener noreferrer">「韓国サッカー協会が外国人審判員に性的接待」韓国メディア</a>
+        </div>
+        <div class="article-one-liner">韓国サッカー協会が外国人審判員に性的接待を行っていたとの疑惑が浮上し、協会が謝罪。</div>
+      </div>
+      <div class="article-source">NHK国際放送</div>
+    </div>
+    
+  
+</section>
+
+<section class="day-section">
+  <h2>12/18（金）</h2>
+  
+  
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://mistral.ai/news/mistral-5/" target="_blank" rel="noopener noreferrer">Mistral 5 Nano and Flash</a>
+        </div>
+        <div class="article-one-liner">Mistral AIが「Mistral 5 Nano and Flash」発表。エンタープライズ向けのAI運用プラットフォーム。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake" target="_blank" rel="noopener noreferrer">Bill C-22&#39;s passage is a generational mistake</a>
+        </div>
+        <div class="article-one-liner">カナダの法案C-22が可決。政府による大規模監視が固定化されるとして市民団体が激しく批判。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://opencode.ai/changelog/v2.6.0" target="_blank" rel="noopener noreferrer">Goodbye Electron: Native desktop and web on Rune</a>
+        </div>
+        <div class="article-one-liner">RuneがElectronからRustへ移行。ネイティブ化で処理速度を最大100倍まで向上させた。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Claude Conjectures</a>
+        </div>
+        <div class="article-one-liner">AnthropicがClaudeで見出した科学的アイデアのカタログを公開し、1億ドルの研究助成金を提供。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.seroundtable.com/google-search-login-30-results-42783.html" target="_blank" rel="noopener noreferrer">Google Search now forcing login after 30 results</a>
+        </div>
+        <div class="article-one-liner">Google検索が3ページ目以降の閲覧にログインを必須化。SEOツールやデータ収集に影響。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/pandanoir/articles/payment-token-official-name" target="_blank" rel="noopener noreferrer">その個人情報、手放せます。住所を持たずに配送できる設計</a>
+        </div>
+        <div class="article-one-liner">決済と同様に住所もトークン化することで、配送先住所を保持せずに配送を完結させる手法の考察。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/mattn/articles/64c542ce84e5db" target="_blank" rel="noopener noreferrer">Fly.io の Free plan で Nostr リレーを 24 時間 365 日動かし続ける</a>
+        </div>
+        <div class="article-one-liner">Fly.ioでNostrリレーを運用した記録。SQLiteからPostgreSQL移行の工夫を紹介。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/sumasate_tec/articles/learn-rdb-storage-management" target="_blank" rel="noopener noreferrer">自作RDBで学ぶストレージ管理</a>
+        </div>
+        <div class="article-one-liner">RustでRDBを自作した際のストレージ管理知見。ブロック管理における計算手法の解説。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/" target="_blank" rel="noopener noreferrer">Mercor acknowledges customers paused projects after security incident</a>
+        </div>
+        <div class="article-one-liner">Mercorがセキュリティインシデントの影響を認め、中国事業に関する疑惑は解消されたと報告。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/" target="_blank" rel="noopener noreferrer">Lutnick stands by embattled Nvidia CEO Jensen Huang</a>
+        </div>
+        <div class="article-one-liner">ラトニック商務長官がNvidiaフアンCEOを擁護。国家安全保障上の脅威はないと明言。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" target="_blank" rel="noopener noreferrer">Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China</a>
+        </div>
+        <div class="article-one-liner">商務長官が中国へ密輸されたチップやGPUを遠隔で「ブリック（無効化）」する技術導入を義務付ける方針。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/terra-quantum-submits-confidential-form-f-4-for-3-5-billion-business-combination-with-axiom-intelligence-acquisition-corp-1/" target="_blank" rel="noopener noreferrer">Terra Quantum Submits Confidential Form F-4 for $3.5 Billion Business Combination with Axiom Intelligence Acquisition Corp 1</a>
+        </div>
+        <div class="article-one-liner">Terra Quantumが35億ドル規模の企業結合に向けSECへ書類を機密提出。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://quantumcomputingreport.com/orca-computing-closes-32-40-9m-usd-million-series-b-appoints-graham-cairns-as-cto-and-advances-proqure-nonlinear-photonic-system/" target="_blank" rel="noopener noreferrer">ORCA Computing Closes £32 ($40.9M USD) Million Series B, Appoints Graham Cairns as CTO, and Advances ProQure Nonlinear Photonic System</a>
+        </div>
+        <div class="article-one-liner">ORCA Computingが4090万ドル調達。新CTO招聘とフォトニック量子アクセラレータの開発加速。</div>
+      </div>
+      <div class="article-source">Quantum Computing Report</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/ck9d77qdlw15o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Sara Duterte ousted as Philippines vice-president and banned from politics</a>
+        </div>
+        <div class="article-one-liner">フィリピンのドゥテルテ副大統領が不正蓄財で有罪、罷免され今後の政治活動も禁止された。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/c5gm3327y983o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Israel&#39;s new government condemned for advancing plans for 3,000 settler homes</a>
+        </div>
+        <div class="article-one-liner">イスラエル新政権の入植地住宅建設計画に対し、国内外から強い批判の声。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing</a>
+        </div>
+        <div class="article-one-liner">チップ密輸問題で追及されたラトニック商務長官が辞任要求を拒否し、公聴会で激しく反論。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://meet.hn" target="_blank" rel="noopener noreferrer">The Hacker News community in your city</a>
+        </div>
+        <div class="article-one-liner">Hacker Newsコミュニティと地域で交流するための案内サイト。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://github.com/jonathanmuller/NoModem" target="_blank" rel="noopener noreferrer">NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card</a>
+        </div>
+        <div class="article-one-liner">モデムもSIMも不要。ESP32-S3でLTE通信を実現する技術「NoModem」の仕組み。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://github.com/web-casa/divemakeup" target="_blank" rel="noopener noreferrer">Open-source ~30 MB Go alternative to OpenAI Skydive</a>
+        </div>
+        <div class="article-one-liner">OpenAI SkydiveのGo製代替ツール。約30MBの軽量設計でクロスプラットフォーム対応。</div>
+      </div>
+      <div class="article-source">Hacker News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/noetra_techblog/articles/090c0938ed32b7" target="_blank" rel="noopener noreferrer">大規模言語モデル(Noetra-226B-A20)の開発：事後学習と生成の高速化</a>
+        </div>
+        <div class="article-one-liner">Noetraが226BパラメータのMoEモデルを開発。日本語対応とエージェント機能の向上に注力。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/noetra_techblog/articles/8636c4606ff271" target="_blank" rel="noopener noreferrer">大規模言語モデル(Noetra-110B)の開発：事前学習と長いコンテキストへの対応</a>
+        </div>
+        <div class="article-one-liner">Noetraが110Bパラメータのモデルをフルスクラッチで事前学習。長コンテキストへの対応を報告。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://zenn.dev/yu_yukk_y/articles/9905be6b8956ef" target="_blank" rel="noopener noreferrer">「お前のそれは絶対に売れない」個人開発をリリースしたら営業職の友達に2時間説教された話</a>
+        </div>
+        <div class="article-one-liner">個人開発アプリをリリースした際、友人から「売れない」と2時間説教された苦い思い出話。</div>
+      </div>
+      <div class="article-source">Zenn トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/nagatsuka_sapeet/items/2e3a47da2b8a4e62ed55?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">食物アレルギーで外食に困ったのでサービスを作ったが、リスクが大きそうで公開を躊躇した話</a>
+        </div>
+        <div class="article-one-liner">食物アレルギー向けサービスを開発したものの、社会的リスクを懸念し公開を躊躇した経緯。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/evesquare/items/b534b0b4707f65b3ffdf?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">ヘルシープログラマで振り返るエンジニアの健康習慣</a>
+        </div>
+        <div class="article-one-liner">AIによるコード生成で健康習慣を見直すエンジニアの考察。座りっぱなしの現状をヘルシープログラマの視点で分析。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://qiita.com/Exastro-community/items/22f21fe6073b5d27c0ac?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">ExastroのAIアシスタントでパラメータシートを作成し、Ansible Playbookの変数連携から実行までを行う手順</a>
+        </div>
+        <div class="article-one-liner">ExastroのAIアシスタントを用いてパラメータシートを作成し、Ansibleと連携させる手順の解説。</div>
+      </div>
+      <div class="article-source">Qiita トレンド</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/" target="_blank" rel="noopener noreferrer">Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it</a>
+        </div>
+        <div class="article-one-liner">Thinking MachinesがリアルタイムAIモデルを限定リリース。公開まで7カ月を経て成果を示した。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/" target="_blank" rel="noopener noreferrer">India’s deep tech ambitions collide with its VCs’ risk appetite</a>
+        </div>
+        <div class="article-one-liner">インドのディープテックへの投資が急減。スタートアップの野心とVCのリスク許容度の乖離を指摘。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/" target="_blank" rel="noopener noreferrer">Tesla Cybercab crash in Texas comes amid robotaxi expansion</a>
+        </div>
+        <div class="article-one-liner">テキサス州でテスラCybercabの単独事故が発生。ロボタクシー拡大中の出来事として注目。</div>
+      </div>
+      <div class="article-source">TechCrunch</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump says he has &#39;nothing to hide&#39; after Congress overrides Epstein files veto</a>
+        </div>
+        <div class="article-one-liner">議会がエプスタイン関連文書公開の拒否権を覆す中、トランプ氏は隠し事はないと発言。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cqdj11emnmpno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Extra counter-terror resources could not have prevented Bondi attack, antisemitism inquiry says</a>
+        </div>
+        <div class="article-one-liner">昨年12月のボンダイ銃撃事件について、王立委員会は追加資源があっても防げなかったと結論。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+    <div class="article-row">
+      <div>
+        <div class="article-title">
+          <a href="https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Ukraine strikes Russian bridge to Crimea, Moscow-installed official says</a>
+        </div>
+        <div class="article-one-liner">ウクライナがクリミア橋を攻撃。被害の詳細は不明だが、通行停止と緊急対応が行われている。</div>
+      </div>
+      <div class="article-source">BBC World News</div>
+    </div>
+    
+  
+</section>
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
