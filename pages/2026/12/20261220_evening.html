@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月20日 夕刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月20日 夕刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月20日 18:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261220_evening.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://compute.cheap/models/deepseek-v4-1-flash" target="_blank" rel="noopener noreferrer">Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s</a></h3>
+    <p class="meta">Hacker News | 12/20 11:44</p>
+    <p class="summary">検閲なし（アブリテレーテッド）のDeepSeek V4.1 Flashモデルについて、2026年12月14日時点のコストを比較。トークン単価は入力$0.0938、出力$0.375であり、一般的なトラフィック構成（入力キャッシュ率95.2%）における実質コストは100万トークンあたり$0.0094となります。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://colinhacks.com/essays/typescript-content-mappers" target="_blank" rel="noopener noreferrer">TypeScript&#39;s new Content Mapper API is a big deal</a></h3>
+    <p class="meta">Hacker News | 12/20 16:48</p>
+    <p class="summary">TypeScript 7.1で導入された「Content Mapper API」について。SQL、CSS Modules、Vue、GraphQLなど、非TSファイルの型定義をtsc内で直接行うためのファーストパーティ・プラグインシステムであり、重要な機能更新として注目されています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture" target="_blank" rel="noopener noreferrer">The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q</a></h3>
+    <p class="meta">Hacker News | 12/20 09:59</p>
+    <p class="summary">有理数体上の楕円曲線におけるBirch-Swinnerton-Dyer（BSD）予想のランクに関する証明。すべての楕円曲線E/Qに対して、E(Q)のランクがL関数の1における消滅階数と一致することを証明し、ランクの等価性を確立しました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target="_blank" rel="noopener noreferrer">Don&#39;t pay Claude API rates</a></h3>
+    <p class="meta">Hacker News | 12/20 07:47</p>
+    <p class="summary">Claude APIの料金支払いを避ける手法に関する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://quin.fyi/posts/what-code-looks-like.html" target="_blank" rel="noopener noreferrer">What code looks like when you&#39;re blind</a></h3>
+    <p class="meta">Hacker News | 12/19 23:10</p>
+    <p class="summary">視覚障害を持つ筆者が、Notepad2でコードを書き、高速（毎分約910語）な音声読み上げと独自の点字イメージを用いてコーディングを行う様子について。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/bpf/articles/c226ce9dea6851" target="_blank" rel="noopener noreferrer">RTX 3060 12GB で Sync-Strata を実測：Qwen4 が4倍速の約100トークン/秒, 125B も約40</a></h3>
+    <p class="meta">Zenn トレンド | 12/19 13:37</p>
+    <p class="summary">VRAM 12GBのPCで個人開発アプリ「Sync-Strata」を用い、大規模MoEモデルを検証した結果。Qwen4モデルで約100トークン/秒、125Bモデルで約40トークン/秒の速度を記録。本アプリは独自エンジンを使用しており、llama.cpp等との互換性はありません。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/edash_tech_blog/articles/5f6726b16ffd0c" target="_blank" rel="noopener noreferrer">複数プロジェクトを並行で回すときに意識していたこと</a></h3>
+    <p class="meta">Zenn トレンド | 12/19 11:41</p>
+    <p class="summary">複数プロジェクトを並行して進める際の学び。スクラム開発（2週間スプリント）の導入、Markdownでのドキュメント管理、TypeSpecを用いたAPI定義の管理など、e-dash社でのESGデータ収集・分析プロダクト開発における知見を共有。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/shahin0809/items/4327ce02f7a1b675d1af?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">Issue status と Project の Status、同期する？ しない？ Sync with issue status の使い分けと Repository boards 運用</a></h3>
+    <p class="meta">Qiita トレンド | 12/19 18:28</p>
+    <p class="summary">VS Code、GitHub Copilot、GitHubを用いたDevOps運用のTips。GitHubのIssueステータスとProjectのステータスの同期や、Repository boardsの運用方法について解説する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/Gaakuu/items/b80e805ae2b71a61a10d?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">個人契約してるClaudeのトークン、余らせてない？どうせなら勝手に使い切らせよう！</a></h3>
+    <p class="meta">Qiita トレンド | 12/18 08:14</p>
+    <p class="summary">エンジニアが個人契約しているClaudeのトークンを有効活用するための提言。仕事以外の個人的な開発において、余ったトークンを積極的に使い切ることを推奨しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/" target="_blank" rel="noopener noreferrer">Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban</a></h3>
+    <p class="meta">TechCrunch | 12/19 21:26</p>
+    <p class="summary">キャシー・ホークル知事による拒否権行使が、ニューヨーク市における監視価格設定の禁止にとって好ましい結果をもたらすと報じられています。なお、同市は12月12日に別途禁止法を可決しています。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Dozens injured as Israel anti-government protests turn violent</a></h3>
+    <p class="meta">BBC World News | 12/20 05:48</p>
+    <p class="summary">イスラエル・テルアビブで反政府デモが発生し、多数の負傷者が出ました。元首相のベンヤミン・ネタニヤフ氏の呼びかけにより数千人が街頭に集まりましたが、抗議活動は暴徒化しました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c8r4g4v691xgo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Serbia seeks international help to investigate factory explosion</a></h3>
+    <p class="meta">BBC World News | 12/20 02:00</p>
+    <p class="summary">セルビアで発生した工場爆発事故（死者16名）に関し、政府は原因を特定せず国際的な調査協力を要請しました。なお、一部では米当局がロシアのスパイによる関与を指摘しているとの主張もなされています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Australia&#39;s Home Affairs department hit in latest wave of cyber-attacks</a></h3>
+    <p class="meta">BBC World News | 12/20 05:26</p>
+    <p class="summary">オーストラリアの内務省がサイバー攻撃の標的となりました。ここ数週間、同国内では一連のサイバー攻撃が発生しており、複数の組織が影響を受けています。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
