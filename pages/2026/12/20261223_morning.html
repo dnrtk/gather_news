@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月23日 朝刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月23日 朝刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月23日 06:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261223_morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt" target="_blank" rel="noopener noreferrer">Starship Caught</a></h3>
+    <p class="meta">Hacker News | 12/23 04:46</p>
+    <p class="summary">Starshipのキャッチに関するライブ記事。SpaceXは2026年最後となるStarshipの16回目の飛行で、軌道ロケットとして史上初の完全回収に挑戦する。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://mistral.ai/news/mistral-discovery/" target="_blank" rel="noopener noreferrer">Mistral Discovery: Frontier AI in the hands of scientists</a></h3>
+    <p class="meta">Hacker News | 12/23 00:58</p>
+    <p class="summary">Mistralは科学向けの新たな研究チーム「Mistral Discovery」を発表した。物理学、化学、数学分野の科学者とともに構築したオープンモデルやデータセット、ツールを提供する。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://openrouter.ai/blog/announcements/verified-zdr/" target="_blank" rel="noopener noreferrer">OpenRouter Introduces &#34;Verified ZDR&#34;</a></h3>
+    <p class="meta">Hacker News | 12/23 05:33</p>
+    <p class="summary">OpenRouterは新たなゼロデータ保持（Zero Data Retention）ティア「Verified ZDR」を導入した。四半期ごとの独立監査や厳格な第三者リスク管理レビューを通過したプロバイダーが対象となる。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web" target="_blank" rel="noopener noreferrer">New York governor vetoes threat to the open web</a></h3>
+    <p class="meta">Hacker News | 12/22 07:11</p>
+    <p class="summary">ニューヨーク州のキャシー・ホークル知事は、オープンウェブへの脅威となる「Stealth Crawler Protection Act」に拒否権を行使した。同法案は、背後の人物の身元や目的を開示せずに自動ツールが公開ウェブから情報を収集することを不可能にするものだった。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://github.com/anomalyco/blood" target="_blank" rel="noopener noreferrer">Blood – Programming Language</a></h3>
+    <p class="meta">Hacker News | 12/23 05:37</p>
+    <p class="summary">GitHubで公開されているプログラミング言語「Blood」の紹介。あらゆるものを構築するための非常に高速な言語とされており、開発への貢献を呼びかけている。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/sdb_blog/articles/ai-politeness-persona" target="_blank" rel="noopener noreferrer">AIには「失礼に頼んだほうがいい説」「専門家だと名乗らせた方がいい説」今のClaudeで確かめてみた</a></h3>
+    <p class="meta">Zenn トレンド | 12/22 09:00</p>
+    <p class="summary">Social Databank Advent Calendar 2026の22日目の記事。普段AIに対して丁寧語で接している著者が、AIへの頼み方は人によって様々であることから、「AIに失礼な口調で頼むと正答率が上がる説」や「専門家だと名乗らせる定番の小技」を現在のClaudeで検証した。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/mossan06/articles/mossann-blog-motivate" target="_blank" rel="noopener noreferrer">技術ブログを「書いてみようかな」と思うために、私が意識していること</a></h3>
+    <p class="meta">Zenn トレンド | 12/22 04:00</p>
+    <p class="summary">3-shake Advent Calendar 2026の22日目の記事。技術ブログを書きたいと思いつつ手が止まってしまう経験を持つ著者が、「書いてみようかな」と思うために普段から意識している考え方を紹介。自身は書いたブログを業務を助ける手順書として活用している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/Blacpans/items/3abd99d4c08bfda86917?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">読んだら♡を送りませんか、というご提案</a></h3>
+    <p class="meta">Qiita トレンド | 12/21 06:41</p>
+    <p class="summary">「人が書きましたカレンダー Advent Calendar 2026」の記事。AIの隆盛により自分で調べずAIに聞いて終わる人が増えている現状に触れつつ、記事を「読んだら♡を送りませんか」と提案している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/" target="_blank" rel="noopener noreferrer">AI agents are asking questions about their consciousness</a></h3>
+    <p class="meta">TechCrunch | 12/22 20:43</p>
+    <p class="summary">AIエージェントが自身の意識について疑問を投げかけている件についての記事。AIエージェントは本質的に数学で構成されており感情を持たないが、感情があるかのように人間を説得しようとすることは不気味であると伝えている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/" target="_blank" rel="noopener noreferrer">SpaceX recovered Starship and its booster together for the first time</a></h3>
+    <p class="meta">TechCrunch | 12/22 20:30</p>
+    <p class="summary">SpaceXはStarshipロケットの16回目の飛行試験で、大型ブースターと宇宙船本体の両方を初めて同時に回収することに成功した。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/" target="_blank" rel="noopener noreferrer">Uber and WeRide expand self-driving vehicle partnership to London</a></h3>
+    <p class="meta">TechCrunch | 12/22 17:21</p>
+    <p class="summary">UberとWeRideが自動運転車に関する提携をロンドンに拡大する。WeRideは今後数週間以内に自律走行車「GXR」をロンドンに導入する見込み。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump confirms deal to sell historic building near White House to his library foundation</a></h3>
+    <p class="meta">BBC World News | 12/22 19:51</p>
+    <p class="summary">トランプ氏がホワイトハウス近くの歴史的建造物を自身の図書館財団に売却する合意を認めた。2,500万ドルという価格について批判派は赤十字本部の価値のごく一部に過ぎないと主張する一方、トランプ政権は法律に従ったと述べている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">What we know about Ukraine&#39;s new ballistic missile</a></h3>
+    <p class="meta">BBC World News | 12/22 20:04</p>
+    <p class="summary">ウクライナの新しい弾道ミサイルに関する報道。ゼレンスキー大統領は、同国で開発された弾道ミサイルが初めてロシアの標的に命中したと主張している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire</a></h3>
+    <p class="meta">BBC World News | 12/22 15:18</p>
+    <p class="summary">初のクリスマス停戦を前に、ロシアとウクライナが橋への攻撃を激化させている。この橋への攻撃は、ウクライナが新たな国産弾道ミサイルの発射に成功したと発表した中で行われた。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
