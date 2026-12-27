@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月28日 朝刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月28日 朝刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月28日 06:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261228_morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="http://chunkofcoal.com/posts/gpu-json/" target="_blank" rel="noopener noreferrer">JSON Huang: an algorithm for parsing JSON on GPUs</a></h3>
+    <p class="meta">Hacker News | 12/28 01:51</p>
+    <p class="summary">汎用GPU上でJSONを解析するアルゴリズム「JSON Huang」の概要を解説する記事（パート1）。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/" target="_blank" rel="noopener noreferrer">Pulling Up the Ladder, Locking Down the Future</a></h3>
+    <p class="meta">Hacker News | 12/28 00:02</p>
+    <p class="summary">「梯子を外し、未来を閉ざす」と題し、著者がテクノロジーを平等をもたらすものと考え、時間と労力をかければ仕組みを解明し再現できると信じてきたことから語られる記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener noreferrer">Nvidia&#39;s AI chips use 6–9% of world EUV capacity, up from 1% in 2023</a></h3>
+    <p class="meta">Hacker News | 12/27 22:29</p>
+    <p class="summary">NvidiaのAIチップは、2026年に世界の極端紫外線（EUV）リソグラフィ能力の推定6〜9%を使用しており、2023年の約1%から増加している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://eprint.iacr.org/2026/3595" target="_blank" rel="noopener noreferrer">New Collision Attacks on SHA-512</a></h3>
+    <p class="meta">Hacker News | 12/27 20:10</p>
+    <p class="summary">NISTのSHA-2ハッシュファミリーに属する64ビットのSHA-512に対する新たな衝突攻撃についての研究。残存する安全性の余地を評価するためステップ数を削減したSHA-512の衝突耐性を扱っており、これまでの実用的な標準IV衝突は36ステップに到達し、37〜39ステップへの攻撃にも言及している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://tinyapps.org/" target="_blank" rel="noopener noreferrer">Tinyapps.org: catalog of &lt;1.44MB software for Windows and Mac</a></h3>
+    <p class="meta">Hacker News | 12/27 22:45</p>
+    <p class="summary">WindowsおよびMac向けの、容量1.44MB未満のソフトウェアを集めたカタログサイト「Tinyapps.org」。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/ncdc/articles/ba2ef5c7d6edbf" target="_blank" rel="noopener noreferrer">パスキーだから安全だとは思うなよ</a></h3>
+    <p class="meta">Zenn トレンド | 12/27 09:00</p>
+    <p class="summary">2026年12月27日時点の調査に基づき、パスキーの安全性について解説する記事。状況の変化に注意を促すとともに、パスキーの仕組みを把握するため著者がゼロから実装した登録・認証の体験サイトを紹介している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/kariya_mitsuru/articles/7c3e9a51d0b264" target="_blank" rel="noopener noreferrer">ping はもう setuid されていないし、raw socket も使ってない</a></h3>
+    <p class="meta">Zenn トレンド | 12/27 07:43</p>
+    <p class="summary">従来pingはraw socketを使うためsetuidやCapabilityのCAP_NET_RAWが付与されていると思われていたが、AlmaLinuxのpingにはどちらも付いていないことに気づき、なぜ動くのかをWSL2環境で確認した記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/kiakiraki/articles/4f2592ebe1c6bc" target="_blank" rel="noopener noreferrer">RTX4090で日本語LLMはフルスクラッチできるのか</a></h3>
+    <p class="meta">Zenn トレンド | 12/27 07:41</p>
+    <p class="summary">計算資源が高騰する中、Ryzen 9 5950Xや64GB RAM、VRAM 24GBのRTX4090といった一般人でも手が届く範囲のリソースで、日本語LLMをフルスクラッチで作成し、それらしいモデルが作れるかを検証した記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/jnchito/items/edf1fb6f687d9326f448?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">「人が書きました」っていいよね</a></h3>
+    <p class="meta">Qiita トレンド | 12/27 00:18</p>
+    <p class="summary">前日に『Ruby 4.1で発生する「プロを目指す人のためのRuby入門 改訂2版」との差異について』を1時間目標で書き始めたところ3〜4時間かかったという体験に触れ、「人が書いた」記事の良さを伝える記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/takumi_engineer/items/90cc2c20db45c24cacc2?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">配送ステータスの二重送信と順序逆転をPostgreSQLで防ぐ冪等な更新API設計</a></h3>
+    <p class="meta">Qiita トレンド | 12/25 00:00</p>
+    <p class="summary">配送ドライバーのスマホからのステータス更新で生じる再送や遅延による順序逆転に対し、event_idと発生時刻を用いて現在値が壊れない冪等な更新APIをPostgreSQLとExpressで設計・構築する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/27/elizabeth-holmes-has-a-new-legal-team/" target="_blank" rel="noopener noreferrer">Elizabeth Holmes has a new legal team</a></h3>
+    <p class="meta">TechCrunch | 12/27 20:46</p>
+    <p class="summary">Theranos創業者エリザベス・ホームズの長年の法律事務所が弁護人からの辞任を表明し、彼女に新たな弁護団がついたことを報じる記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" target="_blank" rel="noopener noreferrer">Google says it’s adding guardrails to prevent Gemini from weakening cryptography</a></h3>
+    <p class="meta">TechCrunch | 12/27 19:32</p>
+    <p class="summary">GoogleがGeminiによる暗号技術の弱体化を防ぐためのガードレールを追加すると発表したことに関する記事。安全性を名目にAIモデルの能力を制限することはテック企業にとって難しい決断となり得ると指摘している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/" target="_blank" rel="noopener noreferrer">Vodafone says cyberattack affected ‘limited information about some customers’</a></h3>
+    <p class="meta">TechCrunch | 12/27 17:18</p>
+    <p class="summary">携帯電話キャリアのVodafoneは、12月22日に受けたサイバー攻撃によって「一部顧客の限定的な情報」が侵害されたと発表した。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Serbia&#39;s student-led movement declares victory in presidential election</a></h3>
+    <p class="meta">BBC World News | 12/27 20:57</p>
+    <p class="summary">セルビアの学生主導の運動が大統領選挙での勝利を宣言した。世論調査機関CRTAの暫定データによると、Student Listの候補者ラドミル・サイチッチ氏が83.7%の票を獲得した。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
