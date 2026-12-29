@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026年12月29日 夕刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2026年12月29日 夕刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2026年12月29日 18:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20261229_evening.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">Removing a fraud prevention test from Claude</a></h3>
+    <p class="meta">Hacker News | 12/29 10:18</p>
+    <p class="summary">Claudeから不正防止テストを削除することに関する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://openuncensored.com" target="_blank" rel="noopener noreferrer">OpenRouter for Uncensored Models</a></h3>
+    <p class="meta">Hacker News | 12/29 10:30</p>
+    <p class="summary">無検閲モデル向けのOpenRouterに関する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer" target="_blank" rel="noopener noreferrer">The Mind of a DeepSeek Engineer</a></h3>
+    <p class="meta">Hacker News | 12/29 04:51</p>
+    <p class="summary">DeepSeekのエンジニアであるLiu Shengyuが新たに公開した年末エッセイで、米中のAI開発競争や人類の未来、すでに失われた黄金時代のように感じられる夏について振り返っている記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://github.com/MrMEEE/bumblebee-Old-and-abbandoned/issues/123" target="_blank" rel="noopener noreferrer">rm -rf /usr (2011)</a></h3>
+    <p class="meta">Hacker News | 12/29 14:28</p>
+    <p class="summary">2011年の事例で、install.shスクリプトの351行目に余分なスペース（「rm -rf /usr /lib/nvidia-current/xorg/xorg」）があったため、Ubuntuでのインストール時に/usrディレクトリが削除されてしまう不具合についての記事。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/ryuchama/articles/forge-ollama-waker" target="_blank" rel="noopener noreferrer">寝ている PC を、ラズパイがリクエストに合わせて起こす（nginx auth_request + Python）</a></h3>
+    <p class="meta">Zenn トレンド | 12/29 04:46</p>
+    <p class="summary">ラズパイのnginx経由でMacからWindows PCのOllamaを使う環境において、PCの電源オフ時に手動起動する手間をなくすため、nginxのauth_requestとPython（waker）を使い、APIリクエストに合わせてラズパイがWake-on-LANでPCを起こして取り次ぐ仕組みを解説した記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/myatti/articles/155b888b556ff0" target="_blank" rel="noopener noreferrer">AWS WAFの国外ブロックから検索エンジンのクローラーをBot Controlで除外する</a></h3>
+    <p class="meta">Zenn トレンド | 12/29 00:28</p>
+    <p class="summary">サイバー攻撃対策として日本国内向けサイトでAWS WAFを用いて国外からのアクセスをブロックする際、Googlebotなど国外から来る検索エンジンのクローラーも同時に遮断されてしまう問題に対し、Bot Controlでクローラーを除外する方法を解説する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/kndtolilly/articles/mtwtom-ice-ownership-c-rust" target="_blank" rel="noopener noreferrer">妻のアイスを勝手に食べてしまう問題を、CとRustのメモリ管理で説明する</a></h3>
+    <p class="meta">Zenn トレンド | 12/28 23:00</p>
+    <p class="summary">C言語での開発経験がありRustを学習中の筆者が、妻のアイスを勝手に食べて黙っていた出来事（確認せず食べた問題と黙っていた問題）を例えに用いながら、CとRustにおけるメモリ管理とエラー報告の違いを簡略化したコードで説明する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/Pigeon_gate/items/fa0b83f2c96edb68631a?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">自作SNSをCloudflareにデプロイして分かった、AWSとの違いと公開前に塞ぐべき穴</a></h3>
+    <p class="meta">Qiita トレンド | 12/29 01:30</p>
+    <p class="summary">個人で学ぶには料金や設定の多さが気になるAWSではなく、無料枠のあるCloudflareに自作SNSをデプロイしてみたことで分かったAWSとの違いや、公開前に塞ぐべき穴についてまとめた記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/" target="_blank" rel="noopener noreferrer">AI’s gift to workers in 2027 could be more security holes to patch</a></h3>
+    <p class="meta">TechCrunch | 12/28 22:30</p>
+    <p class="summary">AIはまだ雇用の大崩壊をもたらしていないものの、若手プログラマーを圧迫する一方で建設関連の仕事を創出し、2027年に向けてはサイバー脅威への防衛やセキュリティホール修正を担う人材の需要を高める可能性があるとする記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" target="_blank" rel="noopener noreferrer">Can a word-guessing game keep AI under control?</a></h3>
+    <p class="meta">TechCrunch | 12/28 21:27</p>
+    <p class="summary">言葉当てゲーム（パープレキシティ）が最先端AIモデルの能力を正確に測定し、AIの制御や開発速度の抑制に役立つ手段となる可能性がある一方で、見かけほど単純ではない点や盲点があることを論じた記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/" target="_blank" rel="noopener noreferrer">Megaspeed now faces criminal charges in Singapore</a></h3>
+    <p class="meta">TechCrunch | 12/28 21:24</p>
+    <p class="summary">Nvidiaを巡るスキャンダルに関連するMegaspeed社が、Nvidia製チップ搭載サーバー約1億6200万ドル相当を違法に転送した疑いでシンガポールで刑事訴追された。米国の輸出調査とは別件で、2月下旬に再び出廷する予定。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Democrats push war powers measure after Trump&#39;s strikes on Cuba</a></h3>
+    <p class="meta">BBC World News | 12/29 01:41</p>
+    <p class="summary">トランプ大統領によるキューバへの攻撃を受け、民主党の有力議員らが政権側の正当化に納得できないとして軍事資金の制限をちらつかせ、戦争権限に関する措置を推進していることを伝える記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Hasina&#39;s foiled homecoming tests India&#39;s gamble on Bangladesh</a></h3>
+    <p class="meta">BBC World News | 12/29 00:02</p>
+    <p class="summary">ハシナ氏の帰国が阻止されたことにより、アワミ連盟に賭けていたインドのリスキーな戦略が露呈し、ダッカ（バングラデシュ）との関係が緊張している状況を伝える記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Putin admits Russian cruise missile entered Finnish airspace</a></h3>
+    <p class="meta">BBC World News | 12/28 20:03</p>
+    <p class="summary">ロシアのプーチン大統領は、フィンランドのストゥブ大統領との電話会談後、ロシアの巡航ミサイルがフィンランド領空に侵入したことを認め、原因は技術的な誤りだったと主張した。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
