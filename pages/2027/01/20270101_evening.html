@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027年01月01日 夕刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2027年01月01日 夕刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2027年01月01日 18:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20270101_evening.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener noreferrer">Codex Desktop sends raw Git diffs to analytics with analytics disabled</a></h3>
+    <p class="meta">Hacker News | 01/01 16:21</p>
+    <p class="summary">Codex Desktopにおいて、アナリティクスを無効に設定していても、生Git diffが分析データとして送信されていることが指摘されました。11月の独立監査によりこの問題が明らかになっています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://thelastshelf.org/" target="_blank" rel="noopener noreferrer">The Last Shelf – A Project to Decentralize Anna&#39;s Archive</a></h3>
+    <p class="meta">Hacker News | 01/01 04:19</p>
+    <p class="summary">「The Last Shelf」は、Anna&#39;s Archiveの分散化を目指すプロジェクトであり、「読んだものを保持し、保持したものを共有する」という理念を掲げています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/" target="_blank" rel="noopener noreferrer">Dow dumped record amount of likely cancer-causing toxin into Mississippi River</a></h3>
+    <p class="meta">Hacker News | 01/01 14:54</p>
+    <p class="summary">ダウ・ケミカルが、プラスチック製造に使用される発がん性の疑いがある化学物質を、約100万人の飲料水源の上流にあたるミシシッピ川へ大量に排出していたことが報じられました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://apnews.com/article/jaguar-cat-arizona-mexico-habitat-wildlife-e240d2941b9e2d561b449fbe5e732c91" target="_blank" rel="noopener noreferrer">Another jaguar spotted in Arizona, raising hope for species in US</a></h3>
+    <p class="meta">Hacker News | 12/30 13:35</p>
+    <p class="summary">アリゾナ州で新たにジャガーが目撃されました。この発見は、米国内における同種の存続に対する期待を高めています。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/pagoragi/articles/t3-code-vps-ai-workspace" target="_blank" rel="noopener noreferrer">開発・情報収集・記憶共有まで、T3 CodeとVPSで作る個人用AI環境</a></h3>
+    <p class="meta">Zenn トレンド | 01/01 01:32</p>
+    <p class="summary">T3 CodeとVPSを活用し、開発・情報収集・知識管理を統合した個人用AI環境の構築事例。AIエージェント間で情報を共有し、スマホやPCから開発の進捗管理が可能です。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/polysoft/articles/9ac1c3b647c6c3" target="_blank" rel="noopener noreferrer">2027年のエンジニアの生き残り戦略を考えてみた</a></h3>
+    <p class="meta">Zenn トレンド | 01/01 00:14</p>
+    <p class="summary">フリーランス市場の縮小やAIの影響を踏まえ、2027年にエンジニアが生き残るための戦略を提言。バックエンド・インフラの専門性とフルスタックな上流工程スキルの重要性が指摘されています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/headwaters/articles/copilot-code-review-billing-organization" target="_blank" rel="noopener noreferrer">Copilot code reviewの課金先が12月30日から組織に変わった、休み明けに確認する設定と予算</a></h3>
+    <p class="meta">Zenn トレンド | 12/31 10:48</p>
+    <p class="summary">12月30日よりGitHub Copilot code reviewの課金先が、個人の利用枠から所属組織へと変更されました。対象となるBusinessやEnterpriseプランの管理者は、予算や設定の再確認が必要です。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://qiita.com/keikeigo/items/44b0b6df66ac2529dc01?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">「Qiitaに100本記事を書いたら人生変わる」と言われたので、実際に100本書いてみた</a></h3>
+    <p class="meta">Qiita トレンド | 12/30 15:25</p>
+    <p class="summary">11ヶ月間でQiitaに100本の技術記事を執筆した著者の記録。執筆の動機や継続の秘訣、そしてアウトプットを続けたことによる自身の変化について振り返っています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/" target="_blank" rel="noopener noreferrer">The government squeezes in one more startup stake before 2027</a></h3>
+    <p class="meta">TechCrunch | 01/01 00:27</p>
+    <p class="summary">FAA（連邦航空局）は、航空交通の最適化を支援するAIスタートアップ企業に対して出資を検討しており、最大10%の株式取得を目指しています。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">More than 30 dead and dozens missing in Kashmir avalanche that buried village</a></h3>
+    <p class="meta">BBC World News | 01/01 07:50</p>
+    <p class="summary">カシミール地方のグレズ渓谷で発生した雪崩により村が埋没し、30人以上が死亡、数十人が行方不明となっています。救助活動が続いており、死者数はさらに増える見込みです。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">&#39;Nothing imminent&#39; planned against Iran, Trump says after reports he was weighing strikes</a></h3>
+    <p class="meta">BBC World News | 01/01 06:13</p>
+    <p class="summary">イランへの攻撃を検討しているとの報道に対し、トランプ大統領は現時点で具体的な計画はないと明言しました。一方で、イラン側からの挑発行為を非難しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Trump raises US auto tariffs on Canada in trade war escalation</a></h3>
+    <p class="meta">BBC World News | 01/01 04:10</p>
+    <p class="summary">トランプ大統領によるカナダ産自動車への関税引き上げにより、貿易戦争が激化しています。専門家は、これが世界第2位の規模を持つ北米の自動車セクターに混乱をもたらすと懸念しています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015200331000.html" target="_blank" rel="noopener noreferrer">イチローさん マリナーズOBのホームラン競争でファンわかせる</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 11:55</p>
+    <p class="summary">マリナーズ創設50周年記念のOBホームラン競争にイチロー氏が参加し、フェンス越えを連発してファンを沸かせました。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015199681000.html" target="_blank" rel="noopener noreferrer">【動画】中国 北京で人気のレトロ写真館</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 11:25</p>
+    <p class="summary">中国の若者の間でレトロブームが広がる中、北京で80年代や90年代の生活を体験しながら写真撮影ができる人気のレトロ写真館が紹介されています。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="http://www3.nhk.or.jp/news/html/20260808/k10015200271000.html" target="_blank" rel="noopener noreferrer">「韓国サッカー協会が外国人審判員に性的接待」韓国メディア</a></h3>
+    <p class="meta">NHK国際放送 | 08/08 09:38</p>
+    <p class="summary">韓国サッカー協会が国際試合の外国人審判員に性的接待を行っていたと複数のメディアが報じました。協会は組織運営の不手際を認め、一連の騒動について謝罪しました。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
