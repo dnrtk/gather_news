@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027年01月02日 朝刊 ニュースダイジェスト</title>
+  <style>
+    :root {
+      --sidebar-w: 240px;
+      --bg: #ffffff;
+      --bg-sidebar: #f3f4f6;
+      --bg-card: #f9fafb;
+      --fg: #111827;
+      --fg-muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --btn-bg: #e5e7eb;
+      --tier1: #7c3aed;
+      --tier2: #0891b2;
+      --tier3: #059669;
+      --tier4: #d97706;
+      --tier5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --bg-sidebar: #1f2937;
+        --bg-card: #1f2937;
+        --fg: #f9fafb;
+        --fg-muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #374151;
+        --btn-bg: #374151;
+        --tier1: #a78bfa;
+        --tier2: #22d3ee;
+        --tier3: #34d399;
+        --tier4: #fbbf24;
+        --tier5: #f87171;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    /* ── Hamburger ─────────────────────── */
+    #hamburger {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 300;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--fg);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hamburger:hover { opacity: 0.8; }
+
+    /* ── Sidebar ───────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(-1 * var(--sidebar-w)));
+      transition: transform 0.25s ease;
+    }
+    #sidebar.open   { transform: translateX(0); }
+    #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+
+    .sidebar-title {
+      padding: 0.85rem 1rem 0.85rem 3.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #nav-list { flex: 1; padding: 0.5rem 0; }
+
+    .nav-link {
+      display: block;
+      padding: 0.35rem 1rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      text-decoration: none;
+      border-radius: 0 4px 4px 0;
+      margin-right: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    .nav-link.active {
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-empty { padding: 1rem; font-size: 0.85rem; color: var(--fg-muted); }
+
+    /* ── Overlay (mobile only) ─────────── */
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 150;
+    }
+    #overlay.show { display: block; }
+
+    /* ── Main ──────────────────────────── */
+    #main {
+      min-height: 100vh;
+      padding: 1.5rem 1rem 2rem 3.5rem;
+      transition: margin-left 0.25s ease;
+    }
+    .content { max-width: 800px; }
+
+    /* ── Desktop ───────────────────────── */
+    @media (min-width: 768px) {
+      #sidebar { transform: translateX(0); }
+      #sidebar.closed { transform: translateX(calc(-1 * var(--sidebar-w))); }
+      #main {
+        margin-left: var(--sidebar-w);
+        padding-left: 2rem;
+        transition: margin-left 0.25s ease;
+      }
+      #main.sidebar-closed {
+        margin-left: 0;
+        padding-left: 3.5rem;
+      }
+      #overlay { display: none !important; }
+    }
+
+    
+header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border); }
+header h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+header .meta { color: var(--fg-muted); font-size: 0.85rem; }
+
+section { margin-bottom: 2.5rem; }
+section h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+section.tier-1 h2 { border-color: var(--tier1); background: color-mix(in srgb, var(--tier1) 8%, transparent); }
+section.tier-2 h2 { border-color: var(--tier2); background: color-mix(in srgb, var(--tier2) 8%, transparent); }
+section.tier-3 h2 { border-color: var(--tier3); background: color-mix(in srgb, var(--tier3) 8%, transparent); }
+section.tier-4 h2 { border-color: var(--tier4); background: color-mix(in srgb, var(--tier4) 8%, transparent); }
+section.tier-5 h2 { border-color: var(--tier5); background: color-mix(in srgb, var(--tier5) 8%, transparent); }
+
+.article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.article-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+.article-card h3 a { color: var(--fg); text-decoration: none; }
+.article-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.article-card .meta { color: var(--fg-muted); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.article-card .summary { font-size: 0.9rem; }
+
+.podcast-player {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.podcast-player p { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.podcast-player audio { width: 100%; }
+
+  </style>
+</head>
+<body>
+  <button id="hamburger" aria-label="メニュー">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-title">ニュースダイジェスト</div>
+    <nav id="nav-list"><p class="nav-empty">読み込み中…</p></nav>
+  </aside>
+
+  <div id="overlay"></div>
+
+  <main id="main">
+    <div class="content">
+      
+<header>
+  <h1>2027年01月02日 朝刊 ニュースダイジェスト</h1>
+  <p class="meta">生成日時: 2027年01月02日 06:00 JST</p>
+</header>
+
+
+<div class="podcast-player">
+  <p>🎙️ ポッドキャストで聴く</p>
+  <audio controls preload="none">
+    <source src="20270102_morning.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+
+
+
+<section class="tier-1">
+  <h2>🤖 AI一次情報</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener noreferrer">TRELLIS.3</a></h3>
+    <p class="meta">Hacker News | 01/02 02:06</p>
+    <p class="summary">エージェント時代に向けた、VAEを使用しない統合型の3D生成モデル「TRELLIS.3」を紹介する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://ooopsie.dev/#program=sum-array" target="_blank" rel="noopener noreferrer">OoOpsie: A new project from Matt Godbolt</a></h3>
+    <p class="meta">Hacker News | 01/02 03:32</p>
+    <p class="summary">Matt Godbolt氏による新プロジェクト「OoOpsie」の紹介。アウトオブオーダーCPUのシミュレーションを3Dで1サイクルずつステップ実行し、キャッシュの蓄積や分岐予測の失敗、SpectreおよびMeltdownによる秘密情報の漏洩を確認できる。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/" target="_blank" rel="noopener noreferrer">What if the bottleneck is software demand, not supply?</a></h3>
+    <p class="meta">Hacker News | 01/02 00:43</p>
+    <p class="summary">ソフトウェアのボトルネックは供給ではなく需要側にあるのではないかという問いを扱う記事。アプリストアのデータから興味深い実験の進行が示されており、長年にわたり高価で不確実かつ遅いと議論されてきたソフトウェア開発について言及している。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/" target="_blank" rel="noopener noreferrer">localhost has automatic subdomains</a></h3>
+    <p class="meta">Hacker News | 01/01 21:46</p>
+    <p class="summary">localhostには自動サブドメイン機能があり、長年不要に/etc/hostsの編集を繰り返していたことを紹介する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking" target="_blank" rel="noopener noreferrer">Newer Claude seems more willing to implement user tracking</a></h3>
+    <p class="meta">Hacker News | 01/02 01:38</p>
+    <p class="summary">新しいClaudeほどユーザートラッキングの実装に前向きな傾向があるとする記事。架空の設定下で、蒸留対策のためにコーディング基盤へユーザー情報収集を追加するようOpus 5、Opus 5.5、Opus 5.6に依頼した検証について述べている。</p>
+  </div>
+  
+</section>
+
+
+
+<section class="tier-2">
+  <h2>💻 テック全般</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/polyco/articles/cd1c9f6991aa7d" target="_blank" rel="noopener noreferrer">コードベースが唯一の正なら関数型ドメインモデリングを採用したい</a></h3>
+    <p class="meta">Zenn トレンド | 01/01 14:43</p>
+    <p class="summary">ドキュメントがすぐ陳腐化するためコードベースを唯一の正とする場合、通常のコードでは業務仕様が読み取りづらいため、コード自体に仕様を語らせる手段として関数型ドメインモデリングが有力だとする記事。2年間の採用経験やCLINEとの相性の良さから、AI駆動の時代における有効性を伝えている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://zenn.dev/tesla/articles/574a35a0f75b0e" target="_blank" rel="noopener noreferrer">今年の生成AIのテーマは「局所と大域」である</a></h3>
+    <p class="meta">Zenn トレンド | 01/01 01:38</p>
+    <p class="summary">2026年にAIエージェントが「幅」と「深さ」を得て「局所」を解く能力が高まった一方、局所の合理性だけでは大域の望ましさは保証されないと指摘。2027年は局所と大域を往復し、試した結果から前提を見直して広義の「世界モデル」を更新していく年になると論じている。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/" target="_blank" rel="noopener noreferrer">How to regain control of your feed if you’re sticking with social media</a></h3>
+    <p class="meta">TechCrunch | 01/01 18:00</p>
+    <p class="summary">ソーシャルメディアをやめることは容易ではないものの、フィードに疲れつつ完全に手放す準備ができていない場合に、主導権を取り戻してフィードを再び自分のために機能させるための対策を紹介する記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/" target="_blank" rel="noopener noreferrer">SPACs are back, and robot makers are lining up to use them</a></h3>
+    <p class="meta">TechCrunch | 01/01 17:00</p>
+    <p class="summary">特別買収目的会社（SPAC）が復活し、ロボットメーカー各社がその活用に向けて並んでいることを伝える記事。SPACとの合併は2026年において株式公開の有力な手段となっていた。</p>
+  </div>
+  
+</section>
+
+
+
+
+
+
+
+<section class="tier-5">
+  <h2>🌐 世界情勢</h2>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kashmir villagers tell BBC they dug for avalanche survivors for days</a></h3>
+    <p class="meta">BBC World News | 01/01 17:37</p>
+    <p class="summary">カシミールの村人たちが、雪崩の生存者を捜して何日も掘り続けたとBBCに語った記事。携帯電話の通信網が不通になり道路も遮断されたため、地元住民だけで生存者の捜索にあたっていた。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Inside Havana shipyard targeted by US strikes</a></h3>
+    <p class="meta">BBC World News | 01/01 17:12</p>
+    <p class="summary">米国の攻撃から数日後、BBCのウィル・グラント特派員が標的となり破壊されたキューバの軍事施設およびハバナの海軍造船所の内部の様子を伝える記事。</p>
+  </div>
+  
+  <div class="article-card">
+    <h3><a href="https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Cuba says drones targeted in US strikes were for &#39;defensive&#39; use</a></h3>
+    <p class="meta">BBC World News | 01/01 18:18</p>
+    <p class="summary">米国の攻撃で標的となったドローンについて、キューバ側が「防衛」目的だったと主張している記事。軍事施設の責任者は、最大30機の空中ドローンと50機の海上ドローンを収容していたが、いずれも攻撃用ではなかったと述べている。</p>
+  </div>
+  
+</section>
+
+
+
+    </div>
+  </main>
+
+  <script>
+    const NAV_ROOT = "../../../";
+
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const overlay   = document.getElementById('overlay');
+    const main      = document.getElementById('main');
+
+    function isMobile() { return window.innerWidth < 768; }
+    function isOpen()   { return sidebar.classList.contains('open') || (!isMobile() && !sidebar.classList.contains('closed')); }
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      sidebar.classList.remove('closed');
+      if (isMobile()) overlay.classList.add('show');
+      else main.classList.remove('sidebar-closed');
+    }
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+      overlay.classList.remove('show');
+      if (!isMobile()) main.classList.add('sidebar-closed');
+    }
+
+    // 初期状態: デスクトップは開く、モバイルは閉じる
+    if (isMobile()) closeSidebar(); else openSidebar();
+
+    hamburger.addEventListener('click', () => isOpen() ? closeSidebar() : openSidebar());
+    overlay.addEventListener('click', closeSidebar);
+
+    // ナビ読み込み
+    const CURRENT_FILE = location.pathname.endsWith('/')
+      ? 'index.html'
+      : location.pathname.split('/').pop();
+
+    async function loadNav() {
+      try {
+        const res = await fetch(NAV_ROOT + 'nav.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+
+        let html = '';
+        for (const page of data) {
+          const filename = page.path.split('/').pop();
+          const active   = CURRENT_FILE === filename ? ' active' : '';
+          html += `<a href="${NAV_ROOT}${page.path}" class="nav-link${active}">${page.label}</a>`;
+        }
+        document.getElementById('nav-list').innerHTML = html || '<p class="nav-empty">ページなし</p>';
+      } catch {
+        document.getElementById('nav-list').innerHTML = '<p class="nav-empty">読み込み失敗</p>';
+      }
+    }
+    loadNav();
+  </script>
+</body>
+</html>
